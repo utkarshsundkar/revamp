@@ -17,7 +17,7 @@
             android:layout_height="wrap_content"
             android:contentDescription="@string/equipment_description"
             android:scaleType="fitXY"
-            android:src="@drawable/equipment3" />
+            android:src="@drawable/card_r2_crunches1" />
 
         <!-- ImageView for the overlay -->
         <ImageView

@@ -85,6 +85,12 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:text="@string/cancel_button"
+            android:textSize="16sp"
+            android:textStyle="bold"
+            android:fontFamily="serif"
+            android:paddingHorizontal="20dp"
+            android:paddingVertical="10dp"
+            android:minHeight="48dp"
             android:visibility="invisible"
             android:textColor="@color/white"
             app:backgroundTint="@color/primaryColor"
@@ -103,6 +109,12 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:text="@string/start_button"
+            android:textSize="18sp"
+            android:textStyle="bold"
+            android:fontFamily="serif"
+            android:paddingHorizontal="24dp"
+            android:paddingVertical="12dp"
+            android:minHeight="50dp"
             android:textColor="@color/white"
             app:backgroundTint="@color/primaryColor"
             app:layout_constraintBottom_toBottomOf="parent"
@@ -120,6 +132,12 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:text="@string/complete_button"
+            android:textSize="16sp"
+            android:textStyle="bold"
+            android:fontFamily="serif"
+            android:paddingHorizontal="20dp"
+            android:paddingVertical="10dp"
+            android:minHeight="48dp"
             android:textColor="@color/white"
             android:visibility="invisible"
             app:backgroundTint="@color/blueButton"
@@ -171,7 +189,7 @@
             android:id="@+id/timerRecIcon"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginEnd="5dp"
+            android:layout_marginEnd="6dp"
             android:src="@drawable/camera_rec_red_point"
             android:visibility="gone"
             app:layout_constraintBottom_toBottomOf="@+id/timerTV"
@@ -179,21 +197,26 @@
             app:layout_constraintTop_toTopOf="@+id/timerTV"
             android:contentDescription="@string/record_icon" />
 
-        <!-- Timer TextView -->
+        <!-- Real-Time Top-Right Digital Timer (MM:SS) -->
         <TextView
             android:id="@+id/timerTV"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:text="@string/_00_00"
             android:textColor="@color/white"
-            android:textSize="30sp"
+            android:textSize="22sp"
             android:textStyle="bold"
+            android:fontFamily="monospace"
+            android:background="@drawable/exerciselist_background"
+            android:paddingHorizontal="14dp"
+            android:paddingVertical="6dp"
             android:visibility="gone"
             app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintHorizontal_bias="0.95"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toTopOf="parent"
-            app:layout_constraintVertical_bias="0.05" />
+            app:layout_constraintVertical_bias="0.03" />
 
         <!-- Current Exercise Text -->
         <TextView
@@ -210,7 +233,7 @@
             app:layout_constraintHorizontal_bias="0.05"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toTopOf="parent"
-            app:layout_constraintVertical_bias="0.05" />
+            app:layout_constraintVertical_bias="0.03" />
 
         <!-- Current Repetition Text -->
         <TextView
@@ -224,27 +247,18 @@
             android:visibility="invisible"
             app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintHorizontal_bias="0.95"
+            app:layout_constraintHorizontal_bias="0.05"
             app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toTopOf="parent"
-            app:layout_constraintVertical_bias="0.05" />
+            app:layout_constraintTop_toBottomOf="@+id/currentExerciseText"
+            app:layout_constraintVertical_bias="0.01" />
 
-
-        <!-- Yoga Pose -->
+        <!-- Deprecated Character Image Container -->
         <ImageView
             android:id="@+id/yogaPoseSnapShot"
-            android:layout_width="140dp"
-            android:layout_height="150dp"
-            android:layout_margin="10dp"
+            android:layout_width="0dp"
+            android:layout_height="0dp"
             android:contentDescription="@string/confidence_indicator"
-            android:src="@drawable/card_r2_pushup1"
-            android:visibility="gone"
-            app:layout_constraintBottom_toBottomOf="parent"
-            app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintHorizontal_bias="0.98"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toTopOf="parent"
-            app:layout_constraintVertical_bias="0.02" />
+            android:visibility="gone" />
 
 
         <!-- Loading Status TextView -->

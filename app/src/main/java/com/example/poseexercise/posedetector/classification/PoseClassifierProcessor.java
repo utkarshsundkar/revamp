@@ -369,6 +369,10 @@ public class PoseClassifierProcessor {
             }
 
             for (RepetitionCounter repCounter : repCounters) {
+                if (PLANK_CLASS.equals(repCounter.getClassName()) || CAT_COW_CLASS.equals(repCounter.getClassName())) {
+                    // Isometric duration holds track time elapsed instead of repetitions
+                    continue;
+                }
                 int repsBefore = repCounter.getNumRepeats();
                 int repsAfter = repCounter.addClassificationResult(classification);
                 if (repsAfter > repsBefore) {

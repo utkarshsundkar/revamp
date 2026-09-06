@@ -1,35 +1,267 @@
 <?xml version="1.0" encoding="utf-8"?>
-<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:app="http://schemas.android.com/apk/res-auto"
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/splashRootLayout"
     android:layout_width="match_parent"
-    android:layout_height="match_parent">
+    android:layout_height="match_parent"
+    android:background="#E5E0D5"
+    android:padding="20dp">
 
-    <!-- Logo ImageView -->
-    <ImageView
-        android:id="@+id/logoImageView"
-        android:layout_width="wrap_content"
+    <!-- Top Status Bar Info & Accent Divider -->
+    <LinearLayout
+        android:id="@+id/splashTopHeader"
+        android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:contentDescription="@string/logo"
-        android:src="@drawable/logo"
-        app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent" />
+        android:layout_alignParentTop="true"
+        android:layout_marginTop="8dp"
+        android:orientation="vertical">
 
-    <!-- Logo Text TextView -->
-    <TextView
-        android:id="@+id/logoText"
-        android:layout_width="wrap_content"
+        <RelativeLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_alignParentLeft="true"
+                android:fontFamily="@font/courier_prime"
+                android:letterSpacing="0.08"
+                android:text="+ [SYS.AI]"
+                android:textColor="#787266"
+                android:textSize="12sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_alignParentRight="true"
+                android:fontFamily="@font/courier_prime"
+                android:letterSpacing="0.08"
+                android:text="[60 FPS] -"
+                android:textColor="#787266"
+                android:textSize="12sp"
+                android:textStyle="bold" />
+        </RelativeLayout>
+
+        <!-- Top Red Accent Divider with Black End Box -->
+        <RelativeLayout
+            android:layout_width="match_parent"
+            android:layout_height="6dp"
+            android:layout_marginTop="8dp">
+
+            <View
+                android:layout_width="match_parent"
+                android:layout_height="3dp"
+                android:layout_centerVertical="true"
+                android:layout_marginRight="4dp"
+                android:layout_toLeftOf="@id/topSquareDot"
+                android:background="#E5452B" />
+
+            <View
+                android:id="@+id/topSquareDot"
+                android:layout_width="6dp"
+                android:layout_height="6dp"
+                android:layout_alignParentRight="true"
+                android:layout_centerVertical="true"
+                android:background="#1E1E1E" />
+        </RelativeLayout>
+    </LinearLayout>
+
+    <!-- Main Central Graphic & Branding Section -->
+    <LinearLayout
+        android:id="@+id/splashCenterContent"
+        android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:text="@string/counting_reps_made_simple"
-        android:textColor="@color/textGray"
-        android:textSize="18sp"
-        android:textStyle="bold"
-        app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintHorizontal_bias="0.497"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/logoImageView"
-        app:layout_constraintVertical_bias="0.049" />
+        android:layout_centerInParent="true"
+        android:gravity="center"
+        android:orientation="vertical">
 
-</androidx.constraintlayout.widget.ConstraintLayout>
+        <!-- Upper Divider Line above Circle -->
+        <RelativeLayout
+            android:layout_width="match_parent"
+            android:layout_height="6dp"
+            android:layout_marginBottom="24dp">
+
+            <View
+                android:layout_width="match_parent"
+                android:layout_height="3dp"
+                android:layout_centerVertical="true"
+                android:layout_marginRight="4dp"
+                android:layout_toLeftOf="@id/midSquareDot1"
+                android:background="#E5452B" />
+
+            <View
+                android:id="@+id/midSquareDot1"
+                android:layout_width="6dp"
+                android:layout_height="6dp"
+                android:layout_alignParentRight="true"
+                android:layout_centerVertical="true"
+                android:background="#1E1E1E" />
+        </RelativeLayout>
+
+        <!-- Center Circular Pushup Avatar -->
+        <FrameLayout
+            android:layout_width="210dp"
+            android:layout_height="210dp"
+            android:background="@drawable/retro_circle_avatar">
+
+            <ImageView
+                android:id="@+id/splashPushupCharacter"
+                android:layout_width="170dp"
+                android:layout_height="110dp"
+                android:layout_gravity="center"
+                android:adjustViewBounds="true"
+                android:contentDescription="Arthlete Pushup Character"
+                android:scaleType="fitCenter"
+                android:src="@drawable/card_r2_pushup1" />
+        </FrameLayout>
+
+        <!-- Lower Divider Line below Circle -->
+        <RelativeLayout
+            android:layout_width="match_parent"
+            android:layout_height="6dp"
+            android:layout_marginTop="24dp"
+            android:layout_marginBottom="24dp">
+
+            <View
+                android:layout_width="match_parent"
+                android:layout_height="3dp"
+                android:layout_centerVertical="true"
+                android:layout_marginRight="4dp"
+                android:layout_toLeftOf="@id/midSquareDot2"
+                android:background="#E5452B" />
+
+            <View
+                android:id="@+id/midSquareDot2"
+                android:layout_width="6dp"
+                android:layout_height="6dp"
+                android:layout_alignParentRight="true"
+                android:layout_centerVertical="true"
+                android:background="#1E1E1E" />
+        </RelativeLayout>
+
+        <!-- App Name -->
+        <TextView
+            android:id="@+id/splashTitleText"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:fontFamily="@font/courier_prime"
+            android:letterSpacing="0.25"
+            android:text="ARTHLETE"
+            android:textColor="#1E1E1E"
+            android:textSize="36sp"
+            android:textStyle="bold" />
+
+        <!-- Tagline -->
+        <TextView
+            android:id="@+id/splashTaglineText"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="10dp"
+            android:fontFamily="@font/courier_prime"
+            android:letterSpacing="0.15"
+            android:text="TRACK   •   COMPETE   •   REPEAT"
+            android:textColor="#E5452B"
+            android:textSize="11sp"
+            android:textStyle="bold" />
+
+        <!-- Sub-tagline -->
+        <TextView
+            android:id="@+id/splashSubtitleText"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="6dp"
+            android:fontFamily="@font/courier_prime"
+            android:letterSpacing="0.1"
+            android:text="AI MOTION POSE TRACKING"
+            android:textColor="#787266"
+            android:textSize="10sp"
+            android:textStyle="bold" />
+
+    </LinearLayout>
+
+    <!-- Bottom Progress & Footer Section -->
+    <LinearLayout
+        android:id="@+id/splashFooterSection"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_alignParentBottom="true"
+        android:layout_marginBottom="12dp"
+        android:orientation="vertical">
+
+        <!-- Retro Progress Box Container -->
+        <FrameLayout
+            android:id="@+id/splashProgressContainer"
+            android:layout_width="match_parent"
+            android:layout_height="24dp"
+            android:background="@drawable/retro_progress_container"
+            android:padding="2dp">
+
+            <View
+                android:id="@+id/splashProgressFill"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:background="@drawable/retro_progress_fill" />
+        </FrameLayout>
+
+        <!-- Status Message & Percentage Row -->
+        <RelativeLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="6dp">
+
+            <TextView
+                android:id="@+id/splashStatusText"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_alignParentLeft="true"
+                android:fontFamily="@font/courier_prime"
+                android:letterSpacing="0.05"
+                android:text="INITIALIZING MOTION ENGINE..."
+                android:textColor="#1E1E1E"
+                android:textSize="10sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/splashPercentText"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_alignParentRight="true"
+                android:fontFamily="@font/courier_prime"
+                android:letterSpacing="0.05"
+                android:text="0%"
+                android:textColor="#E5452B"
+                android:textSize="10sp"
+                android:textStyle="bold" />
+        </RelativeLayout>
+
+        <!-- Bottom System Version & Status Line -->
+        <RelativeLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_alignParentLeft="true"
+                android:fontFamily="@font/courier_prime"
+                android:letterSpacing="0.05"
+                android:text="+ [VER 1.0.0]"
+                android:textColor="#787266"
+                android:textSize="11sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_alignParentRight="true"
+                android:fontFamily="@font/courier_prime"
+                android:letterSpacing="0.05"
+                android:text="[ONLINE] -"
+                android:textColor="#787266"
+                android:textSize="11sp"
+                android:textStyle="bold" />
+        </RelativeLayout>
+    </LinearLayout>
+
+</RelativeLayout>

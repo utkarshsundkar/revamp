@@ -355,19 +355,6 @@
             </LinearLayout>
         </LinearLayout>
 
-        <!-- TEST WORKOUTS Black Button -->
-        <androidx.appcompat.widget.AppCompatButton
-            android:id="@+id/btn_test_workouts"
-            android:layout_width="match_parent"
-            android:layout_height="52dp"
-            android:layout_marginTop="20dp"
-            android:background="@drawable/brutalist_black_button"
-            android:fontFamily="serif"
-            android:letterSpacing="0.1"
-            android:text="TEST WORKOUTS"
-            android:textColor="@color/white"
-            android:textSize="15sp"
-            android:textStyle="bold" />
 
         <!-- Functional Plans & History Integration (Preserves internal DB bindings) -->
         <LinearLayout

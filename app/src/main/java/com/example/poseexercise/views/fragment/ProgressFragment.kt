@@ -311,21 +311,22 @@ class ProgressFragment : Fragment() {
             return
         }
 
-        // Group by exercise name and find max reps
-        val maxMap = mutableMapOf<String, Pair<Int, Long>>() // exercise -> Pair(maxReps, timestamp)
+        // Group by exercise name and find max reps / duration
+        val maxMap = mutableMapOf<String, Triple<Int, Double, Long>>() // exercise -> Triple(maxReps, workoutTimeInMin, timestamp)
         for (res in results) {
             val key = res.exerciseName.trim().lowercase(Locale.ROOT)
             val existing = maxMap[key]
-            if (existing == null || res.repeatedCount > existing.first) {
-                maxMap[key] = Pair(res.repeatedCount, res.timestamp)
+            if (existing == null || res.repeatedCount > existing.first || res.workoutTimeInMin > existing.second) {
+                maxMap[key] = Triple(res.repeatedCount, res.workoutTimeInMin, res.timestamp)
             }
         }
 
         val dateFormat = SimpleDateFormat("MMM d", Locale.US)
 
-        for ((exNameKey, pair) in maxMap) {
-            val reps = pair.first
-            val dateStr = dateFormat.format(Date(pair.second)).uppercase(Locale.US)
+        for ((exNameKey, triple) in maxMap) {
+            val reps = triple.first
+            val durationMinutes = triple.second
+            val dateStr = dateFormat.format(Date(triple.third)).uppercase(Locale.US)
             val displayName = formatExerciseDisplayName(exNameKey)
 
             val rowView = LayoutInflater.from(requireContext()).inflate(R.layout.item_personal_record, containerPersonalRecords, false)
@@ -334,7 +335,13 @@ class ProgressFragment : Fragment() {
             val tvDate = rowView.findViewById<TextView>(R.id.tvPrDate)
 
             tvName.text = displayName
-            tvReps.text = "$reps REPS"
+            val isDuration = com.example.poseexercise.util.XPManager.isDurationExercise(exNameKey)
+            tvReps.text = if (isDuration) {
+                val totalSec = (durationMinutes * 60).toInt()
+                if (totalSec > 0) "${totalSec} SEC" else "30 SEC"
+            } else {
+                "$reps REPS"
+            }
             tvDate.text = dateStr
 
             containerPersonalRecords.addView(rowView)

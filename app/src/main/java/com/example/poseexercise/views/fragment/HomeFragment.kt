@@ -96,7 +96,6 @@ class HomeFragment : Fragment(), PlanAdapter.ItemListener, MemoryManagement {
         tvStatExercisesVal = view.findViewById(R.id.tv_stat_exercises_val)
         btnStartWorkout = view.findViewById(R.id.btn_start_workout)
         btnPlayTraining = view.findViewById(R.id.btn_play_training)
-        btnTestWorkouts = view.findViewById(R.id.btn_test_workouts)
         btnTargetChest = view.findViewById(R.id.btn_target_chest)
         btnTargetLegs = view.findViewById(R.id.btn_target_legs)
         btnTargetCore = view.findViewById(R.id.btn_target_core)
@@ -106,7 +105,7 @@ class HomeFragment : Fragment(), PlanAdapter.ItemListener, MemoryManagement {
         val currentDayIST = todayIST
         tvTrainingTitle.text = "$currentDayIST Training"
 
-        // Set Click Listeners for Start Workout & Test Buttons
+        // Set Click Listeners for Start Workout Buttons
         val navigateToWorkout: (String?) -> Unit = { exName ->
             try {
                 val bundle = if (!exName.isNullOrEmpty()) androidx.core.os.bundleOf("exerciseName" to exName) else null
@@ -118,7 +117,6 @@ class HomeFragment : Fragment(), PlanAdapter.ItemListener, MemoryManagement {
 
         btnStartWorkout.setOnClickListener { navigateToWorkout(null) }
         btnPlayTraining.setOnClickListener { navigateToWorkout(null) }
-        btnTestWorkouts.setOnClickListener { navigateToWorkout(null) }
 
         // Target Buttons Click Listeners
         btnTargetChest.setOnClickListener { navigateToWorkout("Push up") }
@@ -148,10 +146,17 @@ class HomeFragment : Fragment(), PlanAdapter.ItemListener, MemoryManagement {
 
             val imageResources = arrayOf(R.drawable.blue, R.drawable.green, R.drawable.orange)
             val recentActivityItems = workoutResults?.mapIndexed { index, it ->
+                val isDuration = com.example.poseexercise.util.XPManager.isDurationExercise(it.exerciseName)
+                val displayMetric = if (isDuration) {
+                    val totalSec = (it.workoutTimeInMin * 60).toInt()
+                    if (totalSec > 0) "${totalSec} sec" else "30 sec"
+                } else {
+                    "${it.repeatedCount} reps"
+                }
                 RecentActivityItem(
                     imageResId = imageResources[index % imageResources.size],
                     exerciseType = MyUtils.exerciseNameToDisplay(it.exerciseName),
-                    reps = "${it.repeatedCount} reps"
+                    reps = displayMetric
                 )
             }
             recentActivityAdapter.updateData(recentActivityItems ?: emptyList())
