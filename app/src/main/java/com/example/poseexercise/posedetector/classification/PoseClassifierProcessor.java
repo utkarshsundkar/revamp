@@ -55,11 +55,13 @@ public class PoseClassifierProcessor {
     private static final String LUNGE_FILE = "pose/lunges.csv";
     private static final String NEUTRAL_STANDING_FILE = "pose/neutral_standing.csv";
     private static final String SIT_UP_FILE = "pose/situps.csv";
-    private static final String CHEST_PRESS_FILE = "pose/chestpress.csv";
-    private static final String DEAD_LIFT_FILE = "pose/deadlift.csv";
-    private static final String SHOULDER_PRESS_FILE = "pose/shoulderpress.csv";
-    private static final String TREE_YOGA_FILE = "pose/treeyoga.csv";
-    private static final String WARRIOR_YOGA_FILE = "pose/warrioryoga.csv";
+    private static final String JUMPING_JACKS_FILE = "pose/jumpingjacks.csv";
+    private static final String GLUTE_BRIDGE_FILE = "pose/glutebridge.csv";
+    private static final String MOUNTAIN_CLIMBERS_FILE = "pose/mountainclimbers.csv";
+    private static final String HIGH_KNEES_FILE = "pose/highknees.csv";
+    private static final String FROGGERS_FILE = "pose/froggers.csv";
+    private static final String PLANK_FILE = "pose/plank.csv";
+    private static final String CAT_COW_FILE = "pose/cat_cow.csv";
 
 
     // The class name for all the exercise
@@ -67,13 +69,15 @@ public class PoseClassifierProcessor {
     public static final String SQUATS_CLASS = "squats";
     public static final String LUNGES_CLASS = "lunges";
     public static final String SITUP_UP_CLASS = "situp_up";
-    public static final String CHEST_PRESS_CLASS = "chestpress_down";
-    public static final String DEAD_LIFT_CLASS = "deadlift_down";
-    public static final String SHOULDER_PRESS_CLASS = "shoulderpress_down";
-    public static final String WARRIOR_CLASS = "warrior";
-    public static final String YOGA_TREE_CLASS = "tree_pose";
+    public static final String JUMPING_JACKS_CLASS = "jumping_jacks_up";
+    public static final String GLUTE_BRIDGE_CLASS = "glute_bridge_up";
+    public static final String MOUNTAIN_CLIMBERS_CLASS = "mountain_climbers_up";
+    public static final String HIGH_KNEES_CLASS = "high_knees_up";
+    public static final String FROGGERS_CLASS = "froggers_up";
+    public static final String PLANK_CLASS = "plank_pose";
+    public static final String CAT_COW_CLASS = "cat_cow";
     public static final String[] POSE_CLASSES = {
-            PUSHUPS_CLASS, SQUATS_CLASS, LUNGES_CLASS, SITUP_UP_CLASS, CHEST_PRESS_CLASS, DEAD_LIFT_CLASS, SHOULDER_PRESS_CLASS, WARRIOR_CLASS, YOGA_TREE_CLASS
+            PUSHUPS_CLASS, SQUATS_CLASS, LUNGES_CLASS, SITUP_UP_CLASS, JUMPING_JACKS_CLASS, GLUTE_BRIDGE_CLASS, MOUNTAIN_CLIMBERS_CLASS, HIGH_KNEES_CLASS, FROGGERS_CLASS, PLANK_CLASS, CAT_COW_CLASS
     };
 
     private final boolean isStreamMode;
@@ -81,6 +85,7 @@ public class PoseClassifierProcessor {
     private List<RepetitionCounter> repCounters;
     private PoseClassifier poseClassifier;
     private final Map<String, PostureResult> postureResults = new HashMap<>();
+    private final Set<String> targetClasses = new HashSet<>();
 
 
     @WorkerThread
@@ -112,7 +117,7 @@ public class PoseClassifierProcessor {
         combineCSVFiles(context, combinedFilePath, mappedPlan);
 
         // Now, load pose samples from the combined file
-        loadPoseSamples(context, combinedFilePath);
+        loadPoseSamples(context, combinedFilePath, mappedPlan);
     }
 
     private void createNewFileReplacingPrevious(String filePath) {
@@ -151,39 +156,95 @@ public class PoseClassifierProcessor {
         List<String> files = new ArrayList<>();
         Set<String> uniqueFileNames = new HashSet<>();
 
-        if (exercises != null) {
+        if (exercises != null && !exercises.isEmpty()) {
             for (String exercise : exercises) {
-                switch (exercise) {
-                    case "Squat" -> {
+                if (exercise == null) continue;
+                String ex = exercise.trim();
+                switch (ex) {
+                    case "Squat", "squats", "Squats", "squat" -> {
                         addUniqueFile(files, uniqueFileNames, SQUAT_FILE);
                         addUniqueFile(files, uniqueFileNames, NEUTRAL_STANDING_FILE);
-                        addUniqueFile(files, uniqueFileNames, LUNGE_FILE);
                     }
-                    case "Push up" -> addUniqueFile(files, uniqueFileNames, PUSH_UP_FILE);
-                    case "Sit up" -> addUniqueFile(files, uniqueFileNames, SIT_UP_FILE);
-                    case "Lunge" -> {
+                    case "Push up", "pushups_down", "Pushups", "pushups", "push up", "Push Up" -> {
+                        addUniqueFile(files, uniqueFileNames, PUSH_UP_FILE);
+                    }
+                    case "Crunches", "crunches", "Crunch", "crunch", "Sit up", "situp_up", "Situps", "situps", "sit up", "Sit Up" -> {
+                        addUniqueFile(files, uniqueFileNames, SIT_UP_FILE);
+                    }
+                    case "Lunge", "lunges", "Lunges", "lunge" -> {
                         addUniqueFile(files, uniqueFileNames, LUNGE_FILE);
                         addUniqueFile(files, uniqueFileNames, NEUTRAL_STANDING_FILE);
-                        addUniqueFile(files, uniqueFileNames, SQUAT_FILE);
                     }
-                    case "Chest press" -> addUniqueFile(files, uniqueFileNames, CHEST_PRESS_FILE);
-                    case "Dead lift" -> addUniqueFile(files, uniqueFileNames, DEAD_LIFT_FILE);
-                    case "Shoulder press" ->
-                            addUniqueFile(files, uniqueFileNames, SHOULDER_PRESS_FILE);
-
-                    // Add more cases for other exercises if needed
+                    case "Jumping Jacks", "Jumping jacks", "jumping_jacks_up", "jumping jacks", "Jumping Jacks " -> {
+                        addUniqueFile(files, uniqueFileNames, JUMPING_JACKS_FILE);
+                        addUniqueFile(files, uniqueFileNames, NEUTRAL_STANDING_FILE);
+                    }
+                    case "Glute Bridge", "Glute bridge", "glute_bridge_up", "glute bridge", "Dead lift", "deadlift_down" -> {
+                        addUniqueFile(files, uniqueFileNames, GLUTE_BRIDGE_FILE);
+                    }
+                    case "Mountain Climbers", "Mountain climbers", "mountain_climbers_up", "mountain climbers", "Shoulder press", "shoulderpress_down" -> {
+                        addUniqueFile(files, uniqueFileNames, MOUNTAIN_CLIMBERS_FILE);
+                    }
+                    case "High Knees", "High knees", "high_knees_up", "high knees", "Warrior Yoga", "Warrior yoga", "warrior" -> {
+                        addUniqueFile(files, uniqueFileNames, HIGH_KNEES_FILE);
+                        addUniqueFile(files, uniqueFileNames, NEUTRAL_STANDING_FILE);
+                    }
+                    case "Froggers", "froggers", "froggers_up", "frogger", "Froggers " -> {
+                        addUniqueFile(files, uniqueFileNames, FROGGERS_FILE);
+                        addUniqueFile(files, uniqueFileNames, NEUTRAL_STANDING_FILE);
+                    }
+                    case "Plank", "plank", "plank_pose", "Plank Hold", "plank hold" -> {
+                        addUniqueFile(files, uniqueFileNames, PLANK_FILE);
+                        addUniqueFile(files, uniqueFileNames, NEUTRAL_STANDING_FILE);
+                    }
+                    case "Cat-Cow", "cat_cow", "Cat-cow", "Cat Cow", "cat cow" -> {
+                        addUniqueFile(files, uniqueFileNames, CAT_COW_FILE);
+                        addUniqueFile(files, uniqueFileNames, NEUTRAL_STANDING_FILE);
+                    }
                     default -> {
+                        String classId = com.example.poseexercise.util.MyUtils.Companion.databaseNameToClassification(ex);
+                        if (PUSHUPS_CLASS.equals(classId)) addUniqueFile(files, uniqueFileNames, PUSH_UP_FILE);
+                        else if (SQUATS_CLASS.equals(classId)) {
+                            addUniqueFile(files, uniqueFileNames, SQUAT_FILE);
+                            addUniqueFile(files, uniqueFileNames, NEUTRAL_STANDING_FILE);
+                        }
+                        else if (LUNGES_CLASS.equals(classId)) {
+                            addUniqueFile(files, uniqueFileNames, LUNGE_FILE);
+                            addUniqueFile(files, uniqueFileNames, NEUTRAL_STANDING_FILE);
+                        }
+                        else if (SITUP_UP_CLASS.equals(classId)) addUniqueFile(files, uniqueFileNames, SIT_UP_FILE);
+                        else if (JUMPING_JACKS_CLASS.equals(classId)) {
+                            addUniqueFile(files, uniqueFileNames, JUMPING_JACKS_FILE);
+                            addUniqueFile(files, uniqueFileNames, NEUTRAL_STANDING_FILE);
+                        }
+                        else if (GLUTE_BRIDGE_CLASS.equals(classId)) addUniqueFile(files, uniqueFileNames, GLUTE_BRIDGE_FILE);
+                        else if (MOUNTAIN_CLIMBERS_CLASS.equals(classId)) addUniqueFile(files, uniqueFileNames, MOUNTAIN_CLIMBERS_FILE);
+                        else if (HIGH_KNEES_CLASS.equals(classId)) {
+                            addUniqueFile(files, uniqueFileNames, HIGH_KNEES_FILE);
+                            addUniqueFile(files, uniqueFileNames, NEUTRAL_STANDING_FILE);
+                        }
+                        else if (FROGGERS_CLASS.equals(classId)) {
+                            addUniqueFile(files, uniqueFileNames, FROGGERS_FILE);
+                            addUniqueFile(files, uniqueFileNames, NEUTRAL_STANDING_FILE);
+                        }
+                        else if (PLANK_CLASS.equals(classId)) {
+                            addUniqueFile(files, uniqueFileNames, PLANK_FILE);
+                            addUniqueFile(files, uniqueFileNames, NEUTRAL_STANDING_FILE);
+                        }
+                        else if (CAT_COW_CLASS.equals(classId)) {
+                            addUniqueFile(files, uniqueFileNames, CAT_COW_FILE);
+                            addUniqueFile(files, uniqueFileNames, NEUTRAL_STANDING_FILE);
+                        }
                     }
                 }
             }
         }
 
-        // Exercise by Default
-        addUniqueFile(files, uniqueFileNames, LUNGE_FILE);
-        addUniqueFile(files, uniqueFileNames, NEUTRAL_STANDING_FILE);
-        addUniqueFile(files, uniqueFileNames, SQUAT_FILE);
-        files.add(WARRIOR_YOGA_FILE);
-        files.add(TREE_YOGA_FILE);
+        if (files.isEmpty()) {
+            // Exercise by Default (only when exercises list is empty or unrecognized)
+            addUniqueFile(files, uniqueFileNames, SQUAT_FILE);
+            addUniqueFile(files, uniqueFileNames, NEUTRAL_STANDING_FILE);
+        }
 
         return files;
     }
@@ -196,7 +257,7 @@ public class PoseClassifierProcessor {
     }
 
 
-    private void loadPoseSamples(Context context, String filePath) {
+    private void loadPoseSamples(Context context, String filePath, List<String> mappedPlan) {
         List<PoseSample> poseSamples = new ArrayList<>();
         try {
 
@@ -216,9 +277,70 @@ public class PoseClassifierProcessor {
         }
         poseClassifier = new PoseClassifier(poseSamples);
         if (isStreamMode) {
-            for (String className : POSE_CLASSES) {
-                repCounters.add(new RepetitionCounter(className));
+            repCounters = new ArrayList<>();
+            targetClasses.clear();
+            if (mappedPlan != null && !mappedPlan.isEmpty()) {
+                for (String item : mappedPlan) {
+                    if (item == null) continue;
+                    if (PUSH_UP_FILE.equals(item)) targetClasses.add(PUSHUPS_CLASS);
+                    else if (SQUAT_FILE.equals(item)) targetClasses.add(SQUATS_CLASS);
+                    else if (LUNGE_FILE.equals(item)) targetClasses.add(LUNGES_CLASS);
+                    else if (SIT_UP_FILE.equals(item)) targetClasses.add(SITUP_UP_CLASS);
+                    else if (JUMPING_JACKS_FILE.equals(item)) targetClasses.add(JUMPING_JACKS_CLASS);
+                    else if (GLUTE_BRIDGE_FILE.equals(item)) targetClasses.add(GLUTE_BRIDGE_CLASS);
+                    else if (MOUNTAIN_CLIMBERS_FILE.equals(item)) targetClasses.add(MOUNTAIN_CLIMBERS_CLASS);
+                    else if (HIGH_KNEES_FILE.equals(item)) targetClasses.add(HIGH_KNEES_CLASS);
+                    else if (FROGGERS_FILE.equals(item)) targetClasses.add(FROGGERS_CLASS);
+                    else if (PLANK_FILE.equals(item)) targetClasses.add(PLANK_CLASS);
+                    else if (CAT_COW_FILE.equals(item)) targetClasses.add(CAT_COW_CLASS);
+                    else {
+                        String classId = com.example.poseexercise.util.MyUtils.Companion.databaseNameToClassification(item);
+                        if (java.util.Arrays.asList(POSE_CLASSES).contains(classId)) {
+                            targetClasses.add(classId);
+                        }
+                    }
+                }
             }
+
+            if (targetClasses.isEmpty()) {
+                targetClasses.add(SQUATS_CLASS);
+            }
+
+            for (String className : POSE_CLASSES) {
+                if (!targetClasses.contains(className)) {
+                    continue;
+                }
+                repCounters.add(createRepetitionCounter(className));
+            }
+        }
+    }
+
+    /**
+     * Helper to instantiate a RepetitionCounter with simplified, intuitive sensitivity tuning
+     * tailored specifically for standing vs. floor-based and cardio exercises.
+     */
+    private static RepetitionCounter createRepetitionCounter(String className) {
+        if (HIGH_KNEES_CLASS.equals(className)) {
+            // High Knees: Calibrated for rapid bilateral sequence (Left Up->Down AND Right Up->Down = 1 full rep)
+            return new RepetitionCounter(className, 2.8f, 1.5f, true);
+        } else if (MOUNTAIN_CLIMBERS_CLASS.equals(className)) {
+            // Mountain Climbers: Calibrated for rapid floor bilateral sequence (Left Up->Down AND Right Up->Down = 1 full rep)
+            return new RepetitionCounter(className, 3.0f, 1.6f, true);
+        } else if (GLUTE_BRIDGE_CLASS.equals(className)) {
+            // Glute Bridge: Calibrated for horizontal floor perspective (pelvis lift & lower)
+            return new RepetitionCounter(className, 3.6f, 2.0f, false);
+        } else if (CAT_COW_CLASS.equals(className)) {
+            // Cat-Cow: Calibrated for spine flexion/extension transitions on floor
+            return new RepetitionCounter(className, 3.5f, 1.8f, false);
+        } else if (FROGGERS_CLASS.equals(className)) {
+            // Froggers: Calibrated for fast plank-to-squat explosive movements
+            return new RepetitionCounter(className, 3.2f, 1.8f, false);
+        } else if (JUMPING_JACKS_CLASS.equals(className)) {
+            // Jumping Jacks: Calibrated for fast cardio abductions
+            return new RepetitionCounter(className, 3.8f, 2.2f, false);
+        } else {
+            // Standard precision exercises (Pushups, Squats, Lunges, Situps, Plank)
+            return new RepetitionCounter(className);
         }
     }
 
@@ -265,12 +387,14 @@ public class PoseClassifierProcessor {
         if (!pose.getAllPoseLandmarks().isEmpty()) {
             String maxConfidenceClass = classification.getMaxConfidenceClass();
 
-            // find the key from the map -> if it exists, update the confidence value, otherwise add a new entry
-            if (postureResults.containsKey(maxConfidenceClass)) {
-                Objects.requireNonNull(postureResults.get(maxConfidenceClass))
-                        .setConfidence(classification.getClassConfidence(maxConfidenceClass) / poseClassifier.confidenceRange());
-            } else {
-                postureResults.put(maxConfidenceClass, new PostureResult(0, classification.getClassConfidence(maxConfidenceClass) / poseClassifier.confidenceRange(), maxConfidenceClass));
+            if (targetClasses.isEmpty() || targetClasses.contains(maxConfidenceClass)) {
+                float confidence = classification.getClassConfidence(maxConfidenceClass) / (float) poseClassifier.confidenceRange();
+                // find the key from the map -> if it exists, update the confidence value, otherwise add a new entry
+                if (postureResults.containsKey(maxConfidenceClass)) {
+                    Objects.requireNonNull(postureResults.get(maxConfidenceClass)).setConfidence(confidence);
+                } else {
+                    postureResults.put(maxConfidenceClass, new PostureResult(0, confidence, maxConfidenceClass));
+                }
             }
         }
 

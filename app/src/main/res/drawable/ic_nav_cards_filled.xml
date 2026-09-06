@@ -1,0 +1,30 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="26dp"
+    android:height="26dp"
+    android:viewportWidth="26"
+    android:viewportHeight="26">
+  <!-- Back tilted card solid fill -->
+  <path
+      android:fillColor="#111111"
+      android:pathData="M11.5,4h6.8c1.1,0 2,0.9 2,2v10.5c0,1.1 -0.9,2 -2,2h-1.5V6c0,-0.3 -0.2,-0.5 -0.5,-0.5H9.5V6c0,-1.1 0.9,-2 2,-2z"/>
+
+  <!-- Front card solid fill -->
+  <path
+      android:fillColor="#111111"
+      android:pathData="M6.5,7h9c1.1,0 2,0.9 2,2v12c0,1.1 -0.9,2 -2,2h-9c-1.1,0 -2,-0.9 -2,-2V9c0,-1.1 0.9,-2 2,-2z"/>
+
+  <!-- White cutout for 'A' letter top-left -->
+  <path
+      android:fillColor="#FFFFFF"
+      android:pathData="M8,10.2h0.9l1.1,2.8H9.2L9,12.4H8l-0.2,0.6H7L8,10.2z M8.2,11.8h0.6L8.5,10.9L8.2,11.8z"/>
+
+  <!-- White cutout for Centered Diamond symbol -->
+  <path
+      android:fillColor="#FFFFFF"
+      android:pathData="M11,13l1.8,-2.2l1.8,2.2l-1.8,2.2z"/>
+
+  <!-- White cutout for 'A' letter bottom-right -->
+  <path
+      android:fillColor="#FFFFFF"
+      android:pathData="M13,17.8h0.9l1.1,2.8h-0.8l-0.2,-0.6h-1l-0.2,0.6h-0.8L13,17.8z M13.2,19.4h0.6l-0.3,-0.9L13.2,19.4z"/>
+</vector>

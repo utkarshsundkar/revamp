@@ -45,16 +45,19 @@ import com.example.poseexercise.data.plan.ExercisePlan
 import com.example.poseexercise.data.plan.Plan
 import com.example.poseexercise.data.results.WorkoutResult
 import com.example.poseexercise.posedetector.PoseDetectorProcessor
-import com.example.poseexercise.posedetector.classification.PoseClassifierProcessor.CHEST_PRESS_CLASS
-import com.example.poseexercise.posedetector.classification.PoseClassifierProcessor.DEAD_LIFT_CLASS
+import com.example.poseexercise.posedetector.classification.PoseClassifierProcessor.JUMPING_JACKS_CLASS
+import com.example.poseexercise.posedetector.classification.PoseClassifierProcessor.GLUTE_BRIDGE_CLASS
 import com.example.poseexercise.posedetector.classification.PoseClassifierProcessor.LUNGES_CLASS
 import com.example.poseexercise.posedetector.classification.PoseClassifierProcessor.POSE_CLASSES
 import com.example.poseexercise.posedetector.classification.PoseClassifierProcessor.PUSHUPS_CLASS
-import com.example.poseexercise.posedetector.classification.PoseClassifierProcessor.SHOULDER_PRESS_CLASS
+import com.example.poseexercise.posedetector.classification.PoseClassifierProcessor.MOUNTAIN_CLIMBERS_CLASS
 import com.example.poseexercise.posedetector.classification.PoseClassifierProcessor.SITUP_UP_CLASS
 import com.example.poseexercise.posedetector.classification.PoseClassifierProcessor.SQUATS_CLASS
-import com.example.poseexercise.posedetector.classification.PoseClassifierProcessor.WARRIOR_CLASS
-import com.example.poseexercise.posedetector.classification.PoseClassifierProcessor.YOGA_TREE_CLASS
+import com.example.poseexercise.posedetector.classification.PoseClassifierProcessor.HIGH_KNEES_CLASS
+import com.example.poseexercise.posedetector.classification.PoseClassifierProcessor.FROGGERS_CLASS
+import com.example.poseexercise.posedetector.classification.PoseClassifierProcessor.PLANK_CLASS
+import com.example.poseexercise.posedetector.classification.PoseClassifierProcessor.CAT_COW_CLASS
+import com.example.poseexercise.network.AuthManager
 import com.example.poseexercise.util.MemoryManagement
 import com.example.poseexercise.util.MyApplication
 import com.example.poseexercise.util.MyUtils.Companion.convertTimeStringToMinutes
@@ -107,11 +110,13 @@ class WorkOutFragment : Fragment(), MemoryManagement {
             PUSHUPS_CLASS,
             LUNGES_CLASS,
             SITUP_UP_CLASS,
-            CHEST_PRESS_CLASS,
-            DEAD_LIFT_CLASS,
-            SHOULDER_PRESS_CLASS
+            JUMPING_JACKS_CLASS,
+            GLUTE_BRIDGE_CLASS,
+            MOUNTAIN_CLIMBERS_CLASS,
+            HIGH_KNEES_CLASS,
+            FROGGERS_CLASS
         )
-    private val onlyPose: List<String> = listOf(WARRIOR_CLASS, YOGA_TREE_CLASS)
+    private val onlyPose: List<String> = listOf(PLANK_CLASS, CAT_COW_CLASS)
     private var notCompletedExercise: List<Plan>? = null
 
     // late init properties---
@@ -185,6 +190,11 @@ class WorkOutFragment : Fragment(), MemoryManagement {
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         // Initialize views
         super.onViewCreated(view, savedInstanceState)
+        val selectedExerciseName = arguments?.getString("exerciseName") ?: arguments?.getString("exercise")
+        if (!selectedExerciseName.isNullOrEmpty()) {
+            notCompletedExercise = listOf(Plan(0, selectedExerciseName, 3.2, 10, today))
+        }
+
         previewView = view.findViewById(R.id.preview_view)
         val gifContainer: FrameLayout = view.findViewById(R.id.gifContainer)
         graphicOverlay = view.findViewById(R.id.graphic_overlay)
@@ -204,12 +214,16 @@ class WorkOutFragment : Fragment(), MemoryManagement {
             // Add the FLAG_KEEP_SCREEN_ON flag to the activity's window, keeping the screen on
             activity?.window?.addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
             cameraFlipFAB.visibility = View.GONE
-            gifContainer.visibility = View.VISIBLE
+            gifContainer.visibility = View.GONE
             buttonCancelExercise.visibility = View.VISIBLE
             buttonCompleteExercise.visibility = View.VISIBLE
             startButton.visibility = View.GONE
-            // To disable screen timeout
-            //window.addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
+
+            synthesizeSpeech("ready to start")
+            startMediaTimer()
+            timerTextView.visibility = View.VISIBLE
+            timerRecordIcon.visibility = View.VISIBLE
+
             cameraViewModel.triggerClassification.value = true
         }
 
@@ -233,40 +247,69 @@ class WorkOutFragment : Fragment(), MemoryManagement {
         val pushUp = Postures.pushup
         val lunge = Postures.lunge
         val squat = Postures.squat
-        val chestPress = Postures.chestpress
-        val deadLift = Postures.deadlift
-        val shoulderPress = Postures.shoulderpress
+        val jumpingJacks = Postures.jumpingjacks
+        val gluteBridge = Postures.glutebridge
+        val mountainClimbers = Postures.mountainclimbers
+        val highKnees = Postures.highknees
+        val froggers = Postures.froggers
+        val plank = Postures.plank
+        val catcow = Postures.catcow
 
         buttonCompleteExercise.setOnClickListener {
             synthesizeSpeech("Workout Complete")
+            val targetClassSet = notCompletedExercise?.map { databaseNameToClassification(it.exercise) }?.filter { it.isNotBlank() }?.toSet()
             cameraViewModel.postureLiveData.value?.let {
                 //val builder = StringBuilder()
-                for ((_, value) in it) {
+                for ((key, value) in it) {
+                    if (targetClassSet != null && targetClassSet.isNotEmpty() && key !in targetClassSet) {
+                        continue
+                    }
                     if (value.repetition != 0) {
                         lifecycleScope.launch {
-                            val calorie = when (value.postureType) {
-                                sitUp.type -> sitUp.value / 10
-                                pushUp.type -> pushUp.value / 10
-                                lunge.type -> lunge.value / 10
-                                squat.type -> squat.value / 10
-                                chestPress.type -> chestPress.value / 10
-                                deadLift.type -> deadLift.value / 10
-                                shoulderPress.type -> shoulderPress.value / 10
-                                else -> 0.0
-                            }
                             val workoutTime =
                                 convertTimeStringToMinutes(timerTextView.text.toString())
+                            val userWeight = com.example.poseexercise.util.PrefManager(requireContext()).getWeightKg().toDouble()
+                            val totalCalories = com.example.poseexercise.util.METUtils.calculateCalories(
+                                value.postureType,
+                                value.repetition,
+                                workoutTime,
+                                userWeight
+                            )
 
+                            val userId = com.example.poseexercise.network.AuthManager.userId ?: ""
                             val workOutResult = WorkoutResult(
                                 0,
+                                userId,
                                 value.postureType,
                                 value.repetition,
                                 value.confidence,
                                 System.currentTimeMillis(),
-                                calorie * value.repetition,
+                                totalCalories,
                                 workoutTime
                             )
                             resultViewModel.insert(workOutResult)
+
+                            // Calculate & record earned XP per duration (seconds) or repetition, and sync with MongoDB
+                            val durationInSeconds = (workoutTime * 60).toInt().coerceAtLeast(1)
+                            val unitsCount = if (com.example.poseexercise.util.XPManager.isDurationExercise(value.postureType)) {
+                                durationInSeconds
+                            } else {
+                                value.repetition
+                            }
+
+                            val earnedXp = com.example.poseexercise.util.XPManager.calculateEarnedXp(value.postureType, unitsCount)
+                            val prefManager = com.example.poseexercise.util.PrefManager(requireContext())
+                            prefManager.addExerciseXp(value.postureType, earnedXp, userId)
+                            prefManager.addProfileXp(earnedXp, userId)
+
+                            if (userId.isNotEmpty()) {
+                                com.example.poseexercise.repository.XpRepository().updateExerciseXp(
+                                    userId,
+                                    value.postureType,
+                                    unitsCount,
+                                    earnedXp
+                                )
+                            }
                         }
                     }
                 }
@@ -288,10 +331,13 @@ class WorkOutFragment : Fragment(), MemoryManagement {
             cameraViewModel.postureLiveData.value?.let {
                 val builder = StringBuilder()
                 for ((key, value) in it) {
+                    if (targetClassSet != null && targetClassSet.isNotEmpty() && key !in targetClassSet) {
+                        continue
+                    }
                     if (value.repetition != 0 && key in onlyExercise) {
                         builder.append("${exerciseNameToDisplay(value.postureType)}: ${value.repetition}\n")
                     } else if (key in onlyPose) {
-                        builder.append("${exerciseNameToDisplay(value.postureType)}\n")
+                        builder.append("${exerciseNameToDisplay(value.postureType)}: ${timerTextView.text}\n")
                     }
                 }
                 if (builder.toString().isNotEmpty()) MainActivity.workoutResultData =
@@ -308,10 +354,14 @@ class WorkOutFragment : Fragment(), MemoryManagement {
 
         cameraViewModel.processCameraProvider.observe(viewLifecycleOwner) { provider: ProcessCameraProvider? ->
             cameraProvider = provider
-            //bindAllCameraUseCases()
             notCompletedExercise?.let { bindAllCameraUseCases(it) } ?: bindAllCameraUseCases(
                 emptyList()
             )
+        }
+
+        cameraViewModel.triggerClassification.observe(viewLifecycleOwner) { pressed ->
+            val plan = notCompletedExercise ?: emptyList()
+            bindAnalysisUseCase(pressed, plan)
         }
 
         cameraFlipFAB.setOnClickListener {
@@ -321,51 +371,31 @@ class WorkOutFragment : Fragment(), MemoryManagement {
         val databaseExercisePlan = mutableListOf<ExercisePlan>()
         // Initialize Exercise Log
         val exerciseLog = ExerciseLog()
+
         // get the list of plans from database
         lifecycleScope.launch(Dispatchers.IO) {
 
             // get not completed exercise from database using coroutine
-            notCompletedExercise =
-                withContext(Dispatchers.IO) { homeViewModel.getNotCompletePlans(today) }
+            val dbPlans = withContext(Dispatchers.IO) { homeViewModel.getNotCompletePlans(today) }
 
-            // Create a set to track unique exercises
-            val uniqueExercises = mutableSetOf<String>()
+            notCompletedExercise = if (!selectedExerciseName.isNullOrEmpty()) {
+                val matchingPlan = dbPlans?.find { it.exercise.equals(selectedExerciseName, ignoreCase = true) }
+                    ?: Plan(0, selectedExerciseName, 3.2, 10, today)
+                listOf(matchingPlan)
+            } else {
+                val singlePlan = dbPlans?.firstOrNull { !it.completed }
+                    ?: dbPlans?.firstOrNull()
+                    ?: Plan(0, "Squat", 3.2, 10, today)
+                listOf(singlePlan)
+            }
 
-            // Create exerciseGifs list based on notCompletedExercise, avoiding duplicates
-            val exerciseGifs = mutableListOf<Pair<String, Int>>()
-
-            // Function to add exercise to the list if it's not already present
-            fun addExerciseIfNotPresent(exercise: String) {
-                if (uniqueExercises.add(exercise)) {
-                    exerciseGifs.add(exercise to mapExerciseToDrawable(exercise))
+            notCompletedExercise?.let { planList ->
+                withContext(Dispatchers.Main) {
+                    if (cameraProvider != null) {
+                        bindAllCameraUseCases(planList)
+                    }
                 }
             }
-
-            // Add entries based on notCompletedExercise
-            notCompletedExercise?.let {
-                it.map { plan ->
-                    addExerciseIfNotPresent(plan.exercise)
-                }
-            }
-
-            // Add entries for default exercises (squat, lunge, warrior, tree)
-            addExerciseIfNotPresent(exerciseNameToDisplay(SQUATS_CLASS))
-            addExerciseIfNotPresent(exerciseNameToDisplay(LUNGES_CLASS))
-            addExerciseIfNotPresent(exerciseNameToDisplay(WARRIOR_CLASS))
-            addExerciseIfNotPresent(exerciseNameToDisplay(YOGA_TREE_CLASS))
-
-            val viewPager: ViewPager2 = view.findViewById(R.id.exerciseViewPager)
-            val exerciseGifAdapter = ExerciseGifAdapter(exerciseGifs) {
-                // Handle skip button click here
-                // Transition to the "Start" button
-                startButton.visibility = View.GONE
-                cameraFlipFAB.visibility = View.VISIBLE
-                viewPager.visibility = View.GONE
-                skipButton.visibility = View.GONE
-                gifContainer.visibility = View.GONE
-                cameraFlipFAB.visibility = View.GONE
-            }
-            viewPager.adapter = exerciseGifAdapter
 
             notCompletedExercise?.forEach { item ->
                 val exercisePlan =
@@ -403,7 +433,11 @@ class WorkOutFragment : Fragment(), MemoryManagement {
         var previousConfidence: Float? = null
 
         cameraViewModel.postureLiveData.observe(viewLifecycleOwner) { mapResult ->
+            val targetClassSet = notCompletedExercise?.map { databaseNameToClassification(it.exercise) }?.filter { it.isNotBlank() }?.toSet()
             for ((key, value) in mapResult) {
+                if (targetClassSet != null && targetClassSet.isNotEmpty() && key !in targetClassSet) {
+                    continue
+                }
                 // Visualize the repetition exercise data
                 if (key in POSE_CLASSES.toList()) {
                     // get the data from exercise log of specific exercise
@@ -418,7 +452,7 @@ class WorkOutFragment : Fragment(), MemoryManagement {
                             false
                         )
                     } else if (key in onlyExercise && value.repetition == data?.repetitions?.plus(1)) {
-                        workoutRecyclerView.visibility = View.VISIBLE
+                        workoutRecyclerView.visibility = View.GONE
                         if (isAllWorkoutFinished) {
                             completeAllExercise.visibility = View.VISIBLE
                         } else {
@@ -427,6 +461,23 @@ class WorkOutFragment : Fragment(), MemoryManagement {
                         confIndicatorView.visibility = View.INVISIBLE
                         confidenceTextView.visibility = View.INVISIBLE
                         yogaPoseImage.visibility = View.INVISIBLE
+
+                        // Real-time XP Increment per Repetition
+                        val currentUserId = AuthManager.userId ?: ""
+                        val repXp = com.example.poseexercise.util.XPManager.calculateEarnedXp(key, 1)
+                        val prefMgr = com.example.poseexercise.util.PrefManager(requireContext())
+                        prefMgr.addExerciseXp(key, repXp, currentUserId)
+                        prefMgr.addProfileXp(repXp, currentUserId)
+                        if (currentUserId.isNotEmpty()) {
+                            lifecycleScope.launch(Dispatchers.IO) {
+                                com.example.poseexercise.repository.XpRepository().updateExerciseXp(
+                                    currentUserId,
+                                    key,
+                                    1,
+                                    repXp
+                                )
+                            }
+                        }
                         // check if the exercise target is complete
                         var repetition: Int? = databaseExercisePlan.find {
                             it.exerciseName.equals(
@@ -534,10 +585,6 @@ class WorkOutFragment : Fragment(), MemoryManagement {
                 runOnce = true
                 loadingTV.visibility = View.GONE
                 loadProgress.visibility = View.GONE
-                synthesizeSpeech("ready to start")
-                startMediaTimer()
-                timerTextView.visibility = View.VISIBLE
-                timerRecordIcon.visibility = View.VISIBLE
             }
         }
     }
@@ -546,16 +593,11 @@ class WorkOutFragment : Fragment(), MemoryManagement {
     // Map the notCompletedExercise list to a list of pairs to show gifs
     private fun mapExerciseToDrawable(exercise: String): Int {
         return when (exercise) {
-            exerciseNameToDisplay(PUSHUPS_CLASS) -> R.drawable.pushup
-            exerciseNameToDisplay(LUNGES_CLASS) -> R.drawable.lunge
-            exerciseNameToDisplay(SQUATS_CLASS) -> R.drawable.squats
-            exerciseNameToDisplay(SITUP_UP_CLASS) -> R.drawable.situp
-            exerciseNameToDisplay(CHEST_PRESS_CLASS) -> R.drawable.chest_press_gif
-            exerciseNameToDisplay(DEAD_LIFT_CLASS) -> R.drawable.dead_lift_gif
-            exerciseNameToDisplay(SHOULDER_PRESS_CLASS) -> R.drawable.shoulder_press_gif
-            exerciseNameToDisplay(WARRIOR_CLASS) -> R.drawable.warrior_yoga_gif
-            exerciseNameToDisplay(YOGA_TREE_CLASS) -> R.drawable.tree_yoga_gif
-            else -> R.drawable.warrior_yoga_gif
+            exerciseNameToDisplay(PUSHUPS_CLASS) -> R.drawable.card_r2_pushup1
+            exerciseNameToDisplay(LUNGES_CLASS) -> R.drawable.card_r2_lunges2
+            exerciseNameToDisplay(SQUATS_CLASS) -> R.drawable.card_r2_squat2
+            exerciseNameToDisplay(SITUP_UP_CLASS) -> R.drawable.card_r2_crunches1
+            else -> R.drawable.card_r2_pushup1
         }
     }
 
@@ -563,8 +605,9 @@ class WorkOutFragment : Fragment(), MemoryManagement {
      * List of yoga images
      */
     private val yogaPoseImages = mapOf(
-        WARRIOR_CLASS to R.drawable.warrior_yoga_pose,
-        YOGA_TREE_CLASS to R.drawable.tree_yoga_pose
+        HIGH_KNEES_CLASS to R.drawable.card_r2_pushup1,
+        FROGGERS_CLASS to R.drawable.card_r2_pushup1,
+        PLANK_CLASS to R.drawable.card_r2_pushup1
     )
 
     private fun getDrawableResourceIdYoga(yogaPoseKey: String): Int {
@@ -636,9 +679,8 @@ class WorkOutFragment : Fragment(), MemoryManagement {
     private fun bindAllCameraUseCases(notCompletedPlan: List<Plan>) {
         // Bind all camera use cases (preview and analysis)
         bindPreviewUseCase()
-        cameraViewModel.triggerClassification.observe(viewLifecycleOwner) { pressed ->
-            bindAnalysisUseCase(pressed, notCompletedPlan)
-        }
+        val pressed = cameraViewModel.triggerClassification.value ?: false
+        bindAnalysisUseCase(pressed, notCompletedPlan)
     }
 
     /**
@@ -1018,8 +1060,12 @@ class WorkOutFragment : Fragment(), MemoryManagement {
         val lunge = TypedConstant(LUNGES_CLASS, 3.0)
         val squat = TypedConstant(SQUATS_CLASS, 3.8)
         val situp = TypedConstant(SITUP_UP_CLASS, 5.0)
-        val chestpress = TypedConstant(CHEST_PRESS_CLASS, 7.0)
-        val deadlift = TypedConstant(DEAD_LIFT_CLASS, 10.0)
-        val shoulderpress = TypedConstant(SHOULDER_PRESS_CLASS, 9.0)
+        val jumpingjacks = TypedConstant(JUMPING_JACKS_CLASS, 3.5)
+        val glutebridge = TypedConstant(GLUTE_BRIDGE_CLASS, 4.5)
+        val mountainclimbers = TypedConstant(MOUNTAIN_CLIMBERS_CLASS, 6.0)
+        val highknees = TypedConstant(HIGH_KNEES_CLASS, 5.5)
+        val froggers = TypedConstant(FROGGERS_CLASS, 6.5)
+        val plank = TypedConstant(PLANK_CLASS, 4.0)
+        val catcow = TypedConstant(CAT_COW_CLASS, 2.5)
     }
 }

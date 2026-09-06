@@ -13,7 +13,7 @@ import com.example.poseexercise.data.results.WorkoutResultDao
 
 @Database(
     entities = [Plan::class, WorkoutResult::class],
-    version = 7,
+    version = 8,
     exportSchema = false
 )
 @TypeConverters(DateConverters::class)

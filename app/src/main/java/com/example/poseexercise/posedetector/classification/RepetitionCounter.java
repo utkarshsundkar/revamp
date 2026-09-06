@@ -28,20 +28,28 @@ public class RepetitionCounter {
     private final String className;
     private final float enterThreshold;
     private final float exitThreshold;
+    private final boolean isBilateralSequence;
 
     private int numRepeats;
+    private int subReps;
     private boolean poseEntered;
 
     public RepetitionCounter(String className) {
-        this(className, DEFAULT_ENTER_THRESHOLD, DEFAULT_EXIT_THRESHOLD);
+        this(className, DEFAULT_ENTER_THRESHOLD, DEFAULT_EXIT_THRESHOLD, false);
     }
 
     public RepetitionCounter(String className, float enterThreshold, float exitThreshold) {
+        this(className, enterThreshold, exitThreshold, false);
+    }
+
+    public RepetitionCounter(String className, float enterThreshold, float exitThreshold, boolean isBilateralSequence) {
         this.className = className;
         this.enterThreshold = enterThreshold;
         this.exitThreshold = exitThreshold;
-        numRepeats = 0;
-        poseEntered = false;
+        this.isBilateralSequence = isBilateralSequence;
+        this.numRepeats = 0;
+        this.subReps = 0;
+        this.poseEntered = false;
     }
 
     /**
@@ -59,7 +67,15 @@ public class RepetitionCounter {
         }
 
         if (poseConfidence < exitThreshold) {
-            numRepeats++;
+            if (isBilateralSequence) {
+                // Bidirectional Sequence Tracking: Accepts any starting leg (Left-to-Right or Right-to-Left).
+                // Each completed knee drive (ascent & descent) increments subReps.
+                // 1 full repetition is strictly recorded when subReps reaches multiples of 2.
+                subReps++;
+                numRepeats = subReps / 2;
+            } else {
+                numRepeats++;
+            }
             poseEntered = false;
         }
 

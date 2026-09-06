@@ -71,7 +71,7 @@ class PoseDetectorProcessor(
     init {
         detector = PoseDetection.getClient(options)
         classificationExecutor = Executors.newSingleThreadExecutor()
-        if (notCompletedExercise.isNotEmpty()) {
+        if (!notCompletedExercise.isNullOrEmpty()) {
             exercisesToDetect = notCompletedExercise.map { plan -> plan.exercise }
         }
     }

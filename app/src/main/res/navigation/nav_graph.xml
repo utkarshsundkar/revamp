@@ -31,7 +31,24 @@
             android:id="@+id/action_planStepOneFragment_to_planStepTwoFragment"
             app:destination="@id/planStepTwoFragment" >
         </action>
+        <action
+            android:id="@+id/action_planStepOneFragment_to_cardDetailFragment"
+            app:destination="@id/cardDetailFragment" />
     </fragment>
+
+    <fragment
+        android:id="@+id/cardDetailFragment"
+        android:name="com.example.poseexercise.views.fragment.CardDetailFragment"
+        android:label="fragment_card_detail"
+        tools:layout="@layout/fragment_card_detail">
+        <action
+            android:id="@+id/action_cardDetailFragment_to_workoutFragment"
+            app:destination="@id/workoutFragment" />
+        <action
+            android:id="@+id/action_cardDetailFragment_to_planStepTwoFragment"
+            app:destination="@id/planStepTwoFragment" />
+    </fragment>
+
     <fragment
         android:id="@+id/planStepTwoFragment"
         android:name="com.example.poseexercise.views.fragment.PlanStepTwoFragment"
@@ -84,5 +101,17 @@
             android:id="@+id/action_profileFragment_to_homeFragment"
             app:destination="@id/homeFragment" />
     </fragment>
+
+    <fragment
+        android:id="@+id/progressFragment"
+        android:name="com.example.poseexercise.views.fragment.ProgressFragment"
+        android:label="fragment_progress"
+        tools:layout="@layout/fragment_progress" />
+
+    <fragment
+        android:id="@+id/profileSetupFragment"
+        android:name="com.example.poseexercise.views.fragment.ProfileSetupFragment"
+        android:label="fragment_profile_setup"
+        tools:layout="@layout/fragment_profile_setup" />
 
 </navigation>

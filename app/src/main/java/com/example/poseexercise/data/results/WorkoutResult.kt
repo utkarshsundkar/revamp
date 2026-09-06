@@ -10,6 +10,7 @@ import java.util.Date
 data class WorkoutResult(
     @PrimaryKey(autoGenerate = true)
     val id: Int = 0,
+    val userId: String = "",
     val exerciseName: String,
     val repeatedCount: Int,
     var confidence: Float,

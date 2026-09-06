@@ -1,298 +1,260 @@
 package com.example.poseexercise.views.fragment
 
-import android.graphics.Color
+import android.app.AlertDialog
+import android.content.Intent
 import android.os.Bundle
-import android.widget.TextView
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
-import android.widget.ProgressBar
-import androidx.core.content.ContextCompat
+import android.widget.TextView
+import android.widget.Toast
 import androidx.fragment.app.Fragment
+import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.lifecycleScope
 import com.example.poseexercise.R
-import com.example.poseexercise.data.database.AppRepository
-import com.example.poseexercise.data.results.WorkoutResult
+import com.example.poseexercise.network.AuthManager
+import com.example.poseexercise.repository.AuthRepository
 import com.example.poseexercise.util.MemoryManagement
-import com.example.poseexercise.util.MyApplication
-import com.example.poseexercise.viewmodels.ResultViewModel
-import com.github.mikephil.charting.charts.BarChart
-import com.github.mikephil.charting.components.XAxis
-import com.github.mikephil.charting.data.BarData
-import com.github.mikephil.charting.data.BarDataSet
-import com.github.mikephil.charting.data.BarEntry
-import com.github.mikephil.charting.formatter.IndexAxisValueFormatter
-import kotlinx.coroutines.Dispatchers
+import com.example.poseexercise.util.PrefManager
+import com.example.poseexercise.util.XPManager
+import com.example.poseexercise.viewmodels.ProfileViewModel
+import com.example.poseexercise.views.activity.AuthActivity
 import kotlinx.coroutines.launch
-import kotlinx.coroutines.withContext
-import java.text.DecimalFormat
-import java.text.SimpleDateFormat
-import java.util.Calendar
-import java.util.Date
 import java.util.Locale
+import kotlin.math.max
 import kotlin.math.min
 
-/**
- * Profile view with the information on workout for a week
- */
 class ProfileFragment : Fragment(), MemoryManagement {
-    // Declare variables for ViewModel, Chart, UI components, and data
-    private lateinit var resultViewModel: ResultViewModel
-    private lateinit var chart: BarChart
-    private var workoutResults: List<WorkoutResult>? = null
-    private lateinit var workOutTime: TextView
-    private lateinit var appRepository: AppRepository
+
+    private lateinit var prefManager: PrefManager
+    private lateinit var profileViewModel: ProfileViewModel
+
+    private var tvHeaderLevel: TextView? = null
+    private var tvProfileInitials: TextView? = null
+    private var tvProfileUsername: TextView? = null
+    private var tvProfileProBadge: TextView? = null
+    private var tvProfileEmail: TextView? = null
+    private var tvProfileJoined: TextView? = null
+    private var tvLevelProgressLabel: TextView? = null
+    private var tvXpText: TextView? = null
+    private var viewXpProgressFill: View? = null
+
+    private var btnHelpSupport: TextView? = null
+    private var btnPrivacyPolicy: TextView? = null
+    private var btnTermsConditions: TextView? = null
+    private var btnProfileLogout: TextView? = null
+    private var btnDeleteAccount: TextView? = null
+
     override fun onCreateView(
         inflater: LayoutInflater, container: ViewGroup?,
         savedInstanceState: Bundle?
     ): View? {
-        // Inflate the layout for this fragment
         return inflater.inflate(R.layout.fragment_profile, container, false)
     }
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
-        // Initialize ViewModel, Chart, and UI components
-        resultViewModel = ResultViewModel(MyApplication.getInstance())
-        chart = view.findViewById(R.id.chart)
-        workOutTime = view.findViewById(R.id.total_time)
-        appRepository = AppRepository(requireActivity().application)
-        // Load data and set up the chart
-        loadDataAndSetupChart()
-    }
+        super.onViewCreated(view, savedInstanceState)
+        prefManager = PrefManager(requireContext())
 
-    private fun loadDataAndSetupChart() {
-        lifecycleScope.launch(Dispatchers.IO) {
-            // Fetch workout results asynchronously
-            workoutResults = resultViewModel.getAllResult()
-            // Filter workout results for the current week
-            val currentWeek = getCurrentCalendarWeek()
-            workoutResults = workoutResults?.filter {
-                getCalendarWeek(it.timestamp) == currentWeek
-            }
-            val decimalFormat = DecimalFormat("#.##")
-            val totalWorkoutTimeForCurrentWeek =
-                workoutResults?.let { calculateTotalWorkoutTimeForWeek(it, currentWeek) }
-            val formattedWorkoutTime = decimalFormat.format(totalWorkoutTimeForCurrentWeek)
+        initViews(view)
+        setupListeners()
 
-            // Observe exercise plans from the database
-            withContext(Dispatchers.Main) {
-                appRepository.allPlans.observe(viewLifecycleOwner) { exercisePlans ->
-                    // Calculate progress and update UI
-                    val totalPlannedRepetitions = exercisePlans.sumOf { it.repeatCount }
-                    val totalCompletedRepetitions = workoutResults?.sumOf { it.repeatedCount } ?: 0
-                    val progressPercentage =
-                        if (totalPlannedRepetitions != 0) {
-                            (totalCompletedRepetitions.toDouble() / totalPlannedRepetitions) * 100
-                        } else {
-                            0.0
-                        }
+        // Instant local cache render (0ms delay)
+        val initialName = AuthManager.userName ?: "ATHLETE"
+        val initialEmail = AuthManager.userEmail ?: ""
+        val initialUserId = AuthManager.userId ?: ""
 
-                    // Update the TextView with the formatted workout time
-                    workOutTime.text = formattedWorkoutTime
+        val currentMonthYear = java.text.SimpleDateFormat("MMM yyyy", Locale.US).format(java.util.Date())
 
-                    val totalCaloriesPerDay =
-                        workoutResults?.let { calculateTotalCaloriesPerDay(it) }
-                    if (totalCaloriesPerDay != null) {
-                        // Update the chart with total calories per day
-                        updateChart(totalCaloriesPerDay, workoutResults)
+        tvProfileUsername?.text = initialName.uppercase(Locale.ROOT)
+        tvProfileEmail?.text = if (initialEmail.isNotEmpty()) initialEmail else "user@arthlete.ai"
+        tvProfileInitials?.text = getInitials(initialName)
+        tvProfileJoined?.text = "Member since $currentMonthYear"
+        tvProfileProBadge?.text = "FREE"
+        updateXpUi(initialUserId)
+
+        profileViewModel = ViewModelProvider(this)[ProfileViewModel::class.java]
+        profileViewModel.user.observe(viewLifecycleOwner) { u ->
+            val name = u?.username ?: AuthManager.userName ?: "ATHLETE"
+            val email = u?.email ?: AuthManager.userEmail ?: ""
+
+            tvProfileUsername?.text = name.uppercase(Locale.ROOT)
+            tvProfileEmail?.text = if (email.isNotEmpty()) email else "user@arthlete.ai"
+            tvProfileInitials?.text = getInitials(name)
+
+            val isPro = u?.isPremium == true || u?.isPaid == true
+            tvProfileProBadge?.text = if (isPro) "PRO" else "FREE"
+
+            // Format Member Since date from user createdAt
+            val joinedDateStr = u?.createdAt
+            if (!joinedDateStr.isNullOrEmpty()) {
+                try {
+                    val sdfIn = java.text.SimpleDateFormat("yyyy-MM-dd'T'HH:mm:ss", Locale.US)
+                    val date = sdfIn.parse(joinedDateStr)
+                    if (date != null) {
+                        val sdfOut = java.text.SimpleDateFormat("MMM yyyy", Locale.US)
+                        tvProfileJoined?.text = "Member since ${sdfOut.format(date)}"
                     }
+                } catch (e: Exception) {
+                    tvProfileJoined?.text = "Member since $currentMonthYear"
+                }
+            } else {
+                tvProfileJoined?.text = "Member since $currentMonthYear"
+            }
 
-                    // Update the ProgressBar and TextView with the progress percentage
-                    updateProgressViews(progressPercentage)
+            val currentUserId = u?.id ?: AuthManager.userId ?: ""
+            updateXpUi(currentUserId)
+
+            // Sync latest XP from backend in background
+            if (currentUserId.isNotEmpty()) {
+                lifecycleScope.launch(kotlinx.coroutines.Dispatchers.IO) {
+                    com.example.poseexercise.repository.XpRepository().syncUserXpFromBackend(requireContext(), currentUserId)
+                    kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.Main) {
+                        updateXpUi(currentUserId)
+                    }
                 }
             }
         }
-    }
 
-    // Function to update progress views (ProgressBar and TextView)
-    private fun updateProgressViews(progressPercentage: Double) {
-        // Update progress views (ProgressBar and TextView)
-        val cappedProgress = min(progressPercentage, 110.0)
-
-        val progressBar = view?.findViewById<ProgressBar>(R.id.progress_bar)
-        val progressTextView = view?.findViewById<TextView>(R.id.percentage)
-
-        progressBar?.progress = cappedProgress.toInt()
-        progressTextView?.text = String.format("%.2f%%", cappedProgress)
-    }
-
-    // Function to get the current calendar week
-    private fun getCurrentCalendarWeek(): Int {
-        val calendar = Calendar.getInstance(Locale.getDefault())
-        // Set the first day of the week to Sunday
-        calendar.firstDayOfWeek = Calendar.SUNDAY
-        // Get the week of the year
-        return calendar.get(Calendar.WEEK_OF_YEAR)
-    }
-
-    // Function to calculate total workout time for a specific week
-    private fun calculateTotalWorkoutTimeForWeek(
-        workoutResults: List<WorkoutResult>,
-        targetWeek: Int
-    ): Double {
-        return workoutResults
-            .filter { getCalendarWeek(it.timestamp) == targetWeek }
-            .sumOf { it.workoutTimeInMin }
-    }
-
-    // Function to get the week of the year from a timestamp
-    private fun getCalendarWeek(timestamp: Long): Int {
-        val calendar = Calendar.getInstance(Locale.getDefault())
-        calendar.timeInMillis = timestamp
-        return calendar.get(Calendar.WEEK_OF_YEAR)
-    }
-
-    // Function to calculate total calories per day from workout results
-    private fun calculateTotalCaloriesPerDay(workoutResults: List<WorkoutResult>): Map<String, Double> {
-        val totalCaloriesPerDay = mutableMapOf<String, Double>()
-
-        // Initialize entries for each day of the week
-        val daysOfWeek = listOf("Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat")
-        for (day in daysOfWeek) {
-            totalCaloriesPerDay[day] = 0.0
-        }
-
-        for (result in workoutResults) {
-            val startDate = getStartOfDay(result.timestamp)
-            val key = formatDate(startDate)
-            val totalCalories = totalCaloriesPerDay.getOrDefault(key, 0.0) + result.calorie
-            totalCaloriesPerDay[key] = totalCalories
-        }
-
-        return totalCaloriesPerDay
-    }
-
-    // Function to get the start of the day
-    private fun getStartOfDay(timestamp: Long): Long {
-        val calendar = Calendar.getInstance()
-        calendar.timeInMillis = timestamp
-
-        // Set the calendar to the start of the day
-        calendar.set(Calendar.HOUR_OF_DAY, 0)
-        calendar.set(Calendar.MINUTE, 0)
-        calendar.set(Calendar.SECOND, 0)
-        calendar.set(Calendar.MILLISECOND, 0)
-
-        return calendar.timeInMillis
-    }
-
-    // Function to format a timestamp to a string representing the day of the week
-    private fun formatDate(timestamp: Long): String {
-        val dateFormat = SimpleDateFormat("EEE", Locale.getDefault())
-        return dateFormat.format(Date(timestamp))
-    }
-
-    // Function to update the chart with total calories per week
-    private fun updateChart(
-        totalCaloriesPerWeek: Map<String, Double>,
-        workoutResults: List<WorkoutResult>?
-    ) {
-        // Use workoutResults for the present week
-        val totalCalories = workoutResults?.sumOf { it.calorie } ?: 0.0
-
-        // Update the total calories TextView
-        val totalCaloriesTextView = view?.findViewById<TextView>(R.id.totalCaloriesTextView)
-
-        val formattedTotalCalories = String.format(Locale.getDefault(), "%.2f", totalCalories)
-
-        totalCaloriesTextView?.text =
-            String.format(
-                Locale.getDefault(),
-                getString(R.string.total_calories),
-                formattedTotalCalories
-            )
-
-        // Map entries for BarChart
-        val entries = totalCaloriesPerWeek.entries.mapIndexed { index, entry ->
-            BarEntry(index.toFloat(), entry.value.toFloat())
-        }
-
-        val totalExerciseCount = calculateTotalExerciseCountForWeek(workoutResults)
-        val totalExerciseTextView = view?.findViewById<TextView>(R.id.total_exercise)
-        totalExerciseTextView?.text =
-            String.format(getString(R.string.total_exercise), totalExerciseCount)
-
-        val labels = totalCaloriesPerWeek.keys.toList()
-        val dataSet = BarDataSet(entries, "Total Calories per Week")
-        dataSet.colors = getBarColors(totalCaloriesPerWeek)
-        val data = BarData(dataSet)
-        chart.data = data
-
-        // Set custom labels for each bar
-        chart.xAxis.valueFormatter = IndexAxisValueFormatter(labels)
-
-        // Set X-axis position to the bottom
-        chart.xAxis.position = XAxis.XAxisPosition.BOTTOM
-
-        chart.legend.isEnabled = false
-
-        // Set description to null
-        chart.description = null
-
-        // Align the starting point of the y-axis with the x-axis
-        chart.axisLeft.axisMinimum = 0f
-
-        // Set Y-Axis (Right) values
-        chart.axisRight.apply {
-            setDrawGridLines(false)
-            setDrawLabels(false)
-            setDrawAxisLine(false)
-        }
-
-        // Set Y-Axis (Left) values
-        chart.axisLeft.apply {
-            setDrawGridLines(false)
-            setDrawAxisLine(false)
-        }
-
-        // Set X-Axis values
-        chart.xAxis.apply {
-            setDrawGridLines(false)
-            setDrawAxisLine(false)
-        }
-
-        for (i in entries.indices) {
-            val value = totalCaloriesPerWeek[labels[i]]
-            if (value != null && value == 0.0) {
-                // Set text size to 0 to hide the values
-                dataSet.valueTextSize = 0f
-                break
+        profileViewModel.state.observe(viewLifecycleOwner) { st ->
+            if (st is ProfileViewModel.UiState.Error) {
+                Toast.makeText(requireContext(), st.message, Toast.LENGTH_SHORT).show()
             }
         }
-        chart.invalidate()
+
+        profileViewModel.refresh()
     }
 
-    // Function to calculate the total exercise count for the week
-    private fun calculateTotalExerciseCountForWeek(workoutResults: List<WorkoutResult>?): Int {
-        val totalExerciseCount = workoutResults?.count { result ->
-            val startDate = getStartOfDay(result.timestamp)
-            val dayOfWeek = getDayOfWeek(startDate)
-            // returns a value from 1 (Sunday) to 7 (Saturday)
-            dayOfWeek in 1..7
-        } ?: 0
-
-        return totalExerciseCount
+    override fun onResume() {
+        super.onResume()
+        val userId = AuthManager.userId ?: ""
+        updateXpUi(userId)
     }
 
-    // Function to get the day of the week from a timestamp
-    private fun getDayOfWeek(timestamp: Long): Int {
-        val calendar = Calendar.getInstance()
-        calendar.timeInMillis = timestamp
-        return calendar.get(Calendar.DAY_OF_WEEK)
+    private fun updateXpUi(userId: String) {
+        var totalXp = prefManager.getUserProfileXp(userId)
+        val allExerciseNames = listOf(
+            "pushup", "squat", "crunches", "lunges", "plank",
+            "catcow", "jumpingjacks", "highknees", "mountainclimbers",
+            "froggers", "glutebridge"
+        )
+        var sumExercisesXp = 0
+        for (ex in allExerciseNames) {
+            sumExercisesXp += prefManager.getExerciseXp(ex, userId)
+        }
+        totalXp = Math.max(totalXp, sumExercisesXp)
+        prefManager.setUserProfileXp(totalXp, userId)
+
+        val level = XPManager.getProfileLevel(totalXp)
+        val currentLevelXpThreshold = XPManager.getXpRequiredForProfileLevel(level)
+        val nextLevelXpThreshold = XPManager.getXpRequiredForProfileLevel(level + 1)
+        val xpInLevel = (totalXp - currentLevelXpThreshold).coerceAtLeast(0)
+        val xpForLevel = (nextLevelXpThreshold - currentLevelXpThreshold).coerceAtLeast(1)
+
+        tvHeaderLevel?.text = "LVL $level"
+        tvLevelProgressLabel?.text = "LEVEL $level PROGRESS ($totalXp XP)"
+        tvXpText?.text = String.format(Locale.US, "%,d / %,d XP", xpInLevel, xpForLevel)
+
+        val fillRatio = min(xpInLevel.toFloat() / xpForLevel.toFloat(), 1.0f)
+        viewXpProgressFill?.post {
+            val parentWidth = (viewXpProgressFill?.parent as? View)?.width ?: 0
+            if (parentWidth > 0) {
+                val params = viewXpProgressFill?.layoutParams
+                params?.width = (parentWidth * fillRatio).toInt()
+                viewXpProgressFill?.layoutParams = params
+            }
+        }
     }
 
-    // Function to get bar colors based on total calories per week
-    private fun getBarColors(totalCaloriesPerWeek: Map<String, Double>): List<Int> {
-        val primaryColor = ContextCompat.getColor(requireContext(), R.color.primaryColor)
+    private fun initViews(view: View) {
+        tvHeaderLevel = view.findViewById(R.id.tvHeaderLevel)
+        tvProfileInitials = view.findViewById(R.id.tvProfileInitials)
+        tvProfileUsername = view.findViewById(R.id.tvProfileUsername)
+        tvProfileProBadge = view.findViewById(R.id.tvProfileProBadge)
+        tvProfileEmail = view.findViewById(R.id.tvProfileEmail)
+        tvProfileJoined = view.findViewById(R.id.tvProfileJoined)
+        tvLevelProgressLabel = view.findViewById(R.id.tvLevelProgressLabel)
+        tvXpText = view.findViewById(R.id.tvXpText)
+        viewXpProgressFill = view.findViewById(R.id.viewXpProgressFill)
 
-        return totalCaloriesPerWeek
-            .map { (_, value) -> if (value > 0) primaryColor else Color.TRANSPARENT }
+        btnHelpSupport = view.findViewById(R.id.btnHelpSupport)
+        btnPrivacyPolicy = view.findViewById(R.id.btnPrivacyPolicy)
+        btnTermsConditions = view.findViewById(R.id.btnTermsConditions)
+        btnProfileLogout = view.findViewById(R.id.btnProfileLogout)
+        btnDeleteAccount = view.findViewById(R.id.btnDeleteAccount)
+    }
+
+    private fun setupListeners() {
+        btnHelpSupport?.setOnClickListener {
+            openWebPage("https://arthlete-web.vercel.app/support.html")
+        }
+
+        btnPrivacyPolicy?.setOnClickListener {
+            openWebPage("https://arthlete-web.vercel.app/privacypolicy.html")
+        }
+
+        btnTermsConditions?.setOnClickListener {
+            openWebPage("https://arthlete-web.vercel.app/privacypolicy.html#terms")
+        }
+
+        btnProfileLogout?.setOnClickListener {
+            performLogout()
+        }
+
+        btnDeleteAccount?.setOnClickListener {
+            AlertDialog.Builder(requireContext())
+                .setTitle("Delete Account")
+                .setMessage("Are you sure you want to delete your account? This will permanently erase all your data.")
+                .setPositiveButton("DELETE") { _, _ ->
+                    performDeleteAccount()
+                }
+                .setNegativeButton("CANCEL", null)
+                .show()
+        }
+    }
+
+    private fun performLogout() {
+        lifecycleScope.launch {
+            AuthRepository().logout()
+            val intent = Intent(requireContext(), AuthActivity::class.java)
+            intent.flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK
+            startActivity(intent)
+            requireActivity().finishAffinity()
+        }
+    }
+
+    private fun performDeleteAccount() {
+        lifecycleScope.launch {
+            AuthRepository().deleteAccount(requireContext())
+            val intent = Intent(requireContext(), AuthActivity::class.java)
+            intent.flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK
+            startActivity(intent)
+            requireActivity().finishAffinity()
+        }
+    }
+
+    private fun getInitials(name: String): String {
+        val clean = name.trim()
+        if (clean.isEmpty()) return "AR"
+        val parts = clean.split(" ").filter { it.isNotEmpty() }
+        return when {
+            parts.size >= 2 -> "${parts[0][0]}${parts[1][0]}".uppercase(Locale.ROOT)
+            clean.length >= 2 -> clean.substring(0, 2).uppercase(Locale.ROOT)
+            else -> clean.uppercase(Locale.ROOT)
+        }
+    }
+
+    private fun openWebPage(url: String) {
+        try {
+            val intent = Intent(Intent.ACTION_VIEW, android.net.Uri.parse(url))
+            startActivity(intent)
+        } catch (e: Exception) {
+            Toast.makeText(requireContext(), "Unable to open browser", Toast.LENGTH_SHORT).show()
+        }
     }
 
     override fun clearMemory() {
-        // Clear memory
-        workoutResults = null
-        chart.clear()
+        // Clear memory references
     }
 
     override fun onDestroy() {

@@ -1,9 +1,33 @@
 <resources xmlns:tools="http://schemas.android.com/tools">
     <!-- Base application theme. -->
     <style name="Base.Theme.PoseExercise" parent="Theme.Material3.DayNight.NoActionBar">
-        <!-- Customize your light theme here. -->
-        <!-- <item name="colorPrimary">@color/my_light_primary</item> -->
+        <!-- Global Font Configuration -->
+        <item name="fontFamily">@font/courier_prime</item>
+        <item name="android:fontFamily">@font/courier_prime</item>
+
+        <!-- Override Material3 Typography -->
+        <item name="textAppearanceDisplayLarge">@style/CourierTextAppearance</item>
+        <item name="textAppearanceDisplayMedium">@style/CourierTextAppearance</item>
+        <item name="textAppearanceDisplaySmall">@style/CourierTextAppearance</item>
+        <item name="textAppearanceHeadlineLarge">@style/CourierTextAppearance</item>
+        <item name="textAppearanceHeadlineMedium">@style/CourierTextAppearance</item>
+        <item name="textAppearanceHeadlineSmall">@style/CourierTextAppearance</item>
+        <item name="textAppearanceTitleLarge">@style/CourierTextAppearance</item>
+        <item name="textAppearanceTitleMedium">@style/CourierTextAppearance</item>
+        <item name="textAppearanceTitleSmall">@style/CourierTextAppearance</item>
+        <item name="textAppearanceBodyLarge">@style/CourierTextAppearance</item>
+        <item name="textAppearanceBodyMedium">@style/CourierTextAppearance</item>
+        <item name="textAppearanceBodySmall">@style/CourierTextAppearance</item>
+        <item name="textAppearanceLabelLarge">@style/CourierTextAppearance</item>
+        <item name="textAppearanceLabelMedium">@style/CourierTextAppearance</item>
+        <item name="textAppearanceLabelSmall">@style/CourierTextAppearance</item>
     </style>
 
     <style name="Theme.PoseExercise" parent="Base.Theme.PoseExercise" />
+
+    <!-- Courier Prime Styles -->
+    <style name="CourierTextAppearance">
+        <item name="fontFamily">@font/courier_prime</item>
+        <item name="android:fontFamily">@font/courier_prime</item>
+    </style>
 </resources>

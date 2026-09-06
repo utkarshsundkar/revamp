@@ -1,0 +1,26 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="26dp"
+    android:height="26dp"
+    android:viewportWidth="26"
+    android:viewportHeight="26">
+  
+  <!-- L-shaped axis (Left vertical & bottom horizontal lines) -->
+  <path
+      android:fillColor="#555555"
+      android:pathData="M4,4h2v14h14v2H4V4z"/>
+
+  <!-- 4x4 background grid dots -->
+  <!-- Row 1 -->
+  <path android:fillColor="#555555" android:pathData="M8,6h1.5v1.5H8z M12,6h1.5v1.5H12z M16,6h1.5v1.5H16z"/>
+  <!-- Row 2 -->
+  <path android:fillColor="#555555" android:pathData="M8,9.5h1.5v1.5H8z M12,9.5h1.5v1.5H12z M16,9.5h1.5v1.5H16z"/>
+  <!-- Row 3 -->
+  <path android:fillColor="#555555" android:pathData="M8,13h1.5v1.5H8z M12,13h1.5v1.5H12z M16,13h1.5v1.5H16z"/>
+  <!-- Row 4 -->
+  <path android:fillColor="#555555" android:pathData="M8,16.5h1.5v1.5H8z M12,16.5h1.5v1.5H12z M16,16.5h1.5v1.5H16z"/>
+
+  <!-- Bold Zigzag Line (M7,15 -> L11,10 -> L14.5,13 -> L19,7) -->
+  <path
+      android:fillColor="#555555"
+      android:pathData="M7,16.2l-1.4,-1.4l5.2,-5.2l3.5,3.5l4.5,-5.8l1.6,1.2l-5.7,7.4l-3.5,-3.5L7,16.2z"/>
+</vector>

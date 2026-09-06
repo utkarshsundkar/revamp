@@ -33,5 +33,8 @@ interface PlanDataDao {
     @Query("DELETE FROM plan_items WHERE id = :id")
     fun deletePlan(id: Int)
 
+    /** Delete all legacy plans from the database */
+    @Query("DELETE FROM plan_items")
+    suspend fun deleteAllPlans()
 }
 

@@ -9,8 +9,13 @@
 /.idea/assetWizardSettings.xml
 .DS_Store
 /build
+/app/build
 /captures
 .externalNativeBuild
 .cxx
 local.properties
 /.idea
+gradle-8.0-bin.zip
+final/
+node_modules/
+.env

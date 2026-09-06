@@ -4,35 +4,194 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    tools:context=".views.activity.MainActivity"
-    tools:ignore="MissingClass">
+    android:background="@color/brutalist_bg"
+    tools:context=".views.activity.MainActivity">
 
     <androidx.constraintlayout.widget.ConstraintLayout
         android:layout_width="match_parent"
         android:layout_height="match_parent">
 
+        <!-- Navigation Fragment Host -->
         <androidx.fragment.app.FragmentContainerView
             android:id="@+id/nav_host_fragment"
             android:name="androidx.navigation.fragment.NavHostFragment"
             android:layout_width="match_parent"
-            android:layout_height="match_parent"
-            android:layout_weight="1"
+            android:layout_height="0dp"
             app:defaultNavHost="true"
-            app:layout_constraintBottom_toTopOf="@id/nav_view"
+            app:layout_constraintBottom_toTopOf="@id/custom_brutalist_navbar"
+            app:layout_constraintTop_toTopOf="parent"
             app:navGraph="@navigation/nav_graph" />
 
-        <!-- Custom CurvedBottomNavigationView -->
-        <np.com.susanthapa.curved_bottom_navigation.CurvedBottomNavigationView
-            android:id="@+id/nav_view"
+        <!-- Exact Brutalist 4-Cell Bottom Navbar -->
+        <LinearLayout
+            android:id="@+id/custom_brutalist_navbar"
             android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            app:cbn_bg="@color/black"
-            app:cbn_fabBg="@color/primaryColor"
-            app:cbn_selectedColor="@color/white"
-            app:cbn_unSelectedColor="@color/white"
+            android:layout_height="64dp"
+            android:background="@color/brutalist_bg"
+            android:orientation="vertical"
             app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintStart_toStartOf="parent" />
+            app:layout_constraintStart_toStartOf="parent">
+
+            <!-- Top Solid Black Divider Line -->
+            <View
+                android:layout_width="match_parent"
+                android:layout_height="2.5dp"
+                android:background="@color/brutalist_black" />
+
+            <!-- 4 Equal Tab Cells -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:orientation="horizontal">
+
+                <!-- Tab 1: Home -->
+                <LinearLayout
+                    android:id="@+id/tab_home"
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_weight="1"
+                    android:background="#E8E2D5"
+                    android:clickable="true"
+                    android:focusable="true"
+                    android:gravity="center"
+                    android:orientation="vertical"
+                    android:paddingVertical="6dp">
+
+                    <ImageView
+                        android:id="@+id/iv_tab_home"
+                        android:layout_width="22dp"
+                        android:layout_height="22dp"
+                        android:contentDescription="Home"
+                        android:src="@drawable/ic_nav_home_filled" />
+
+                    <TextView
+                        android:id="@+id/tv_tab_home"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="2dp"
+                        android:fontFamily="serif"
+                        android:text="Home"
+                        android:textColor="@color/brutalist_black"
+                        android:textSize="12sp"
+                        android:textStyle="bold" />
+                </LinearLayout>
+
+                <!-- Vertical Divider Line 1 -->
+                <View
+                    android:layout_width="2dp"
+                    android:layout_height="match_parent"
+                    android:background="@color/brutalist_black" />
+
+                <!-- Tab 2: Cards -->
+                <LinearLayout
+                    android:id="@+id/tab_cards"
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_weight="1"
+                    android:background="@color/brutalist_bg"
+                    android:clickable="true"
+                    android:focusable="true"
+                    android:gravity="center"
+                    android:orientation="vertical"
+                    android:paddingVertical="6dp">
+
+                    <ImageView
+                        android:id="@+id/iv_tab_cards"
+                        android:layout_width="22dp"
+                        android:layout_height="22dp"
+                        android:contentDescription="Cards"
+                        android:src="@drawable/ic_nav_cards_outline" />
+
+                    <TextView
+                        android:id="@+id/tv_tab_cards"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="2dp"
+                        android:fontFamily="serif"
+                        android:text="Cards"
+                        android:textColor="#555555"
+                        android:textSize="12sp" />
+                </LinearLayout>
+
+                <!-- Vertical Divider Line 2 -->
+                <View
+                    android:layout_width="2dp"
+                    android:layout_height="match_parent"
+                    android:background="@color/brutalist_black" />
+
+                <!-- Tab 3: Progress -->
+                <LinearLayout
+                    android:id="@+id/tab_progress"
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_weight="1"
+                    android:background="@color/brutalist_bg"
+                    android:clickable="true"
+                    android:focusable="true"
+                    android:gravity="center"
+                    android:orientation="vertical"
+                    android:paddingVertical="6dp">
+
+                    <ImageView
+                        android:id="@+id/iv_tab_progress"
+                        android:layout_width="22dp"
+                        android:layout_height="22dp"
+                        android:contentDescription="Progress"
+                        android:src="@drawable/ic_nav_progress_outline" />
+
+                    <TextView
+                        android:id="@+id/tv_tab_progress"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="2dp"
+                        android:fontFamily="serif"
+                        android:text="Progress"
+                        android:textColor="#555555"
+                        android:textSize="12sp" />
+                </LinearLayout>
+
+                <!-- Vertical Divider Line 3 -->
+                <View
+                    android:layout_width="2dp"
+                    android:layout_height="match_parent"
+                    android:background="@color/brutalist_black" />
+
+                <!-- Tab 4: Profile -->
+                <LinearLayout
+                    android:id="@+id/tab_profile"
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_weight="1"
+                    android:background="@color/brutalist_bg"
+                    android:clickable="true"
+                    android:focusable="true"
+                    android:gravity="center"
+                    android:orientation="vertical"
+                    android:paddingVertical="6dp">
+
+                    <ImageView
+                        android:id="@+id/iv_tab_profile"
+                        android:layout_width="22dp"
+                        android:layout_height="22dp"
+                        android:contentDescription="Profile"
+                        android:src="@drawable/ic_nav_profile_outline" />
+
+                    <TextView
+                        android:id="@+id/tv_tab_profile"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="2dp"
+                        android:fontFamily="serif"
+                        android:text="Profile"
+                        android:textColor="#555555"
+                        android:textSize="12sp" />
+                </LinearLayout>
+
+            </LinearLayout>
+
+        </LinearLayout>
+
     </androidx.constraintlayout.widget.ConstraintLayout>
 
 </FrameLayout>

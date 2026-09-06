@@ -3,7 +3,7 @@ package com.example.poseexercise.data.plan
 import androidx.annotation.DrawableRes
 
 /**
- * Data class representing an exercise
+ * Data class representing an exercise with Cloudflare image URL support
  */
 data class Exercise(
     val id: Long,
@@ -11,7 +11,8 @@ data class Exercise(
     @DrawableRes
     val image: Int?,
     val calorie: Double,
-    val level: String
+    val level: String,
+    val imageUrl: String? = null
 )
 
 /**
@@ -29,10 +30,8 @@ data class ExerciseData(
  * Class representing the log of exercises performed in a workout
  */
 class ExerciseLog {
-    // Mutable map to store exercise data with exercise name as the key
     private val exerciseMap = mutableMapOf<String, ExerciseData>()
 
-    // Add exercise data to the log
     fun addExercise(
         planId: Int?,
         exerciseName: String,
@@ -44,17 +43,14 @@ class ExerciseLog {
         exerciseMap[exerciseName] = exerciseData
     }
 
-    // Get exercise data for a specific exercise name
     fun getExerciseData(exerciseName: String): ExerciseData? {
         return exerciseMap[exerciseName]
     }
 
-    // Get a list of all exercise data in the log
     fun getExerciseDataList(): List<ExerciseData> {
         return exerciseMap.values.toList()
     }
 
-    // Check if all exercises in the provided exercise plan are completed
     fun areAllExercisesCompleted(databaseExercisePlan: List<ExercisePlan>): Boolean {
         return databaseExercisePlan.all { exercisePlan ->
             val exerciseData = exerciseMap[exercisePlan.exerciseName]

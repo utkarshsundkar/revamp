@@ -1,64 +1,145 @@
 package com.example.poseexercise.data.plan
 
+import android.content.Context
+import com.bumptech.glide.Glide
+import com.bumptech.glide.load.engine.DiskCacheStrategy
 import com.example.poseexercise.R
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
 
 /**
-Object containing constants related to exercise data
- **/
+ * Object containing constants related to exercise data and Cloudflare R2 image URLs
+ */
 object Constants {
+    private const val R2_BASE_URL = "https://pub-fbc982770c234812a746bbbb8f76cdeb.r2.dev/cards/"
 
-    // Function to get a list of predefined exercises with their details
     fun getExerciseList(): List<Exercise> {
+        val cardsBase = "https://pub-fbc982770c234812a746bbbb8f76cdeb.r2.dev/cards/"
+        val pilatesBase = "https://pub-fbc982770c234812a746bbbb8f76cdeb.r2.dev/pilates-cards/"
         return listOf(
             Exercise(
                 id = 1,
                 name = "Push up",
-                image = R.drawable.push_up,
+                image = R.drawable.card_r2_pushup1,
                 calorie = 3.2,
-                level = "Intermediate"
+                level = "Intermediate",
+                imageUrl = "${cardsBase}pushup.png"
             ),
             Exercise(
                 id = 2,
                 name = "Lunge",
-                image = R.drawable.reverse_lunges,
+                image = R.drawable.card_r2_lunges2,
                 calorie = 3.0,
-                level = "Beginner"
+                level = "Beginner",
+                imageUrl = "${cardsBase}Lunges2.png"
             ),
             Exercise(
                 id = 3,
                 name = "Squat",
-                image = R.drawable.squat,
+                image = R.drawable.card_r2_squat2,
                 calorie = 3.8,
-                level = "Beginner"
+                level = "Beginner",
+                imageUrl = "${cardsBase}squat2.png"
             ),
             Exercise(
                 id = 4,
-                name = "Sit up",
-                image = R.drawable.sit_ups,
+                name = "Crunches",
+                image = R.drawable.card_r2_crunches1,
                 calorie = 5.0,
-                level = "Advance"
+                level = "Advance",
+                imageUrl = "${cardsBase}Crunches1.png"
             ),
             Exercise(
                 id = 5,
-                name = "Chest press",
-                image = R.drawable.chest_press,
-                calorie = 7.0,
-                level = "Advance"
+                name = "Jumping Jacks",
+                image = R.drawable.card_r2_pushup1,
+                calorie = 3.5,
+                level = "Beginner",
+                imageUrl = "${cardsBase}jj1.png"
             ),
             Exercise(
                 id = 6,
-                name = "Dead lift",
-                image = R.drawable.dead_lift,
-                calorie = 10.0,
-                level = "Advance"
+                name = "Glute Bridge",
+                image = R.drawable.card_r2_pushup1,
+                calorie = 4.5,
+                level = "Beginner",
+                imageUrl = "${cardsBase}GB1.png"
             ),
             Exercise(
                 id = 7,
-                name = "Shoulder press",
-                image = R.drawable.shoulder_press,
-                calorie = 9.0,
-                level = "Advance"
+                name = "Mountain Climbers",
+                image = R.drawable.card_r2_pushup1,
+                calorie = 6.0,
+                level = "Intermediate",
+                imageUrl = "${pilatesBase}mountainclimbers1.png"
             ),
+            Exercise(
+                id = 8,
+                name = "High Knees",
+                image = R.drawable.card_r2_pushup1,
+                calorie = 5.5,
+                level = "Intermediate",
+                imageUrl = "${cardsBase}HN1.png"
+            ),
+            Exercise(
+                id = 9,
+                name = "Froggers",
+                image = R.drawable.card_r2_pushup1,
+                calorie = 6.5,
+                level = "Intermediate",
+                imageUrl = "${cardsBase}Froggers1.png"
+            ),
+            Exercise(
+                id = 10,
+                name = "Cat-Cow",
+                image = R.drawable.card_r2_pushup1,
+                calorie = 2.5,
+                level = "Beginner",
+                imageUrl = "${pilatesBase}Cat-Cow1.png"
+            ),
+            Exercise(
+                id = 11,
+                name = "Plank",
+                image = R.drawable.card_r2_pushup1,
+                calorie = 4.0,
+                level = "Beginner",
+                imageUrl = "${cardsBase}Plank.png"
+            )
         )
+    }
+
+    /**
+     * Preloads and disk-caches all exercise card images (including slideshow variants) at once so they load instantly.
+     */
+    fun preloadExerciseImages(context: Context) {
+        val appContext = context.applicationContext
+        val cardsBase = "https://pub-fbc982770c234812a746bbbb8f76cdeb.r2.dev/cards/"
+        val pilatesBase = "https://pub-fbc982770c234812a746bbbb8f76cdeb.r2.dev/pilates-cards/"
+        val allUrls = listOf(
+            "${cardsBase}pushup.png", "${cardsBase}Pushup2.png",
+            "${cardsBase}Lunges1.png", "${cardsBase}Lunges2.png",
+            "${cardsBase}squat1.png", "${cardsBase}squat2.png",
+            "${cardsBase}Crunches1.png", "${cardsBase}Crunches2.png",
+            "${cardsBase}jj1.png", "${cardsBase}jj2.png",
+            "${cardsBase}GB1.png", "${cardsBase}GB2.png",
+            "${pilatesBase}mountainclimbers1.png", "${pilatesBase}mountainclimbers2.png",
+            "${cardsBase}Froggers1.png", "${cardsBase}Froggers2.png",
+            "${pilatesBase}Cat-Cow1.png", "${pilatesBase}Cat-Cow2.png",
+            "${cardsBase}Plank.png"
+        )
+        CoroutineScope(Dispatchers.IO).launch {
+            allUrls.forEach { url ->
+                try {
+                    Glide.with(appContext)
+                        .downloadOnly()
+                        .diskCacheStrategy(DiskCacheStrategy.ALL)
+                        .load(url)
+                        .submit()
+                } catch (e: Exception) {
+                    e.printStackTrace()
+                }
+            }
+        }
     }
 }

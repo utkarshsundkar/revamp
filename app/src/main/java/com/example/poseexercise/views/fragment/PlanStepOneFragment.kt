@@ -5,9 +5,10 @@ import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import android.widget.TextView
 import androidx.fragment.app.Fragment
 import androidx.navigation.fragment.NavHostFragment.Companion.findNavController
-import androidx.recyclerview.widget.LinearLayoutManager
+import androidx.recyclerview.widget.GridLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import com.example.poseexercise.R
 import com.example.poseexercise.adapters.ExerciseAdapter
@@ -17,7 +18,7 @@ import com.google.android.material.chip.Chip
 import com.google.android.material.chip.ChipGroup
 
 /**
- * Displays a [RecyclerView] of exercise types.
+ * Displays a 2-column collection grid of exercise cards.
  */
 class PlanStepOneFragment : Fragment(), MemoryManagement {
     private val exerciseList = Constants.getExerciseList()
@@ -29,21 +30,25 @@ class PlanStepOneFragment : Fragment(), MemoryManagement {
     ): View? {
         val view = inflater.inflate(R.layout.fragment_plan_step_one, container, false)
         val activity = activity as Context
-        // Get all the layout item
+
         val recyclerView: RecyclerView = view.findViewById(R.id.recycler_view)
         val levelGroup: ChipGroup = view.findViewById(R.id.chip_group)
+        val tvCollectionCount: TextView? = view.findViewById(R.id.tv_collection_count)
+
+        // Set 2-Column Grid Layout Manager for Collection Screen
+        recyclerView.layoutManager = GridLayoutManager(context, 2)
+        
         val adapter = ExerciseAdapter(activity, findNavController(this))
-        recyclerView.layoutManager = LinearLayoutManager(context)
         recyclerView.adapter = adapter
         adapter.setExercises(exerciseList)
 
-        // Set on click listener for chip
+        // Update top-right progress counter (e.g. 7/7)
+        tvCollectionCount?.text = "${exerciseList.size}/${exerciseList.size}"
+
         levelGroup.isSingleSelection = true
         levelGroup.setOnCheckedStateChangeListener { chipGroup, _ ->
-            // Get the chip from the checked chip id
             val checkedChipId = chipGroup.checkedChipId
             val chip = chipGroup.findViewById<Chip>(checkedChipId)
-            // Filter the result based on the selected chip
             if (chip != null) {
                 searchQuery = chip.text
                 adapter.filter.filter(searchQuery)
@@ -51,7 +56,6 @@ class PlanStepOneFragment : Fragment(), MemoryManagement {
                 adapter.setExercises(exerciseList)
             }
         }
-        // Inflate the layout for this fragment
         return view
     }
 
@@ -63,5 +67,4 @@ class PlanStepOneFragment : Fragment(), MemoryManagement {
         clearMemory()
         super.onDestroy()
     }
-
 }

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ripple xmlns:android="http://schemas.android.com/apk/res/android"
+    android:color="#33000000">
+    <item>
+        <shape>
+            <solid android:color="@color/brutalist_box_bg" />
+            <stroke
+                android:width="2dp"
+                android:color="@color/brutalist_black" />
+            <corners android:radius="0dp" />
+        </shape>
+    </item>
+</ripple>

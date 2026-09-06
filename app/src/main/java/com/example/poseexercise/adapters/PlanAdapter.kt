@@ -11,15 +11,20 @@ import android.widget.TextView
 import androidx.recyclerview.widget.RecyclerView
 import com.example.poseexercise.R
 import com.example.poseexercise.data.plan.Plan
-import com.example.poseexercise.posedetector.classification.PoseClassifierProcessor.CHEST_PRESS_CLASS
-import com.example.poseexercise.posedetector.classification.PoseClassifierProcessor.DEAD_LIFT_CLASS
+import com.example.poseexercise.posedetector.classification.PoseClassifierProcessor.GLUTE_BRIDGE_CLASS
+import com.example.poseexercise.posedetector.classification.PoseClassifierProcessor.HIGH_KNEES_CLASS
+import com.example.poseexercise.posedetector.classification.PoseClassifierProcessor.JUMPING_JACKS_CLASS
 import com.example.poseexercise.posedetector.classification.PoseClassifierProcessor.LUNGES_CLASS
+import com.example.poseexercise.posedetector.classification.PoseClassifierProcessor.MOUNTAIN_CLIMBERS_CLASS
 import com.example.poseexercise.posedetector.classification.PoseClassifierProcessor.PUSHUPS_CLASS
-import com.example.poseexercise.posedetector.classification.PoseClassifierProcessor.SHOULDER_PRESS_CLASS
 import com.example.poseexercise.posedetector.classification.PoseClassifierProcessor.SITUP_UP_CLASS
 import com.example.poseexercise.posedetector.classification.PoseClassifierProcessor.SQUATS_CLASS
 import com.example.poseexercise.util.MyUtils.Companion.databaseNameToClassification
 import java.util.Collections
+
+import com.bumptech.glide.Glide
+import com.bumptech.glide.load.engine.DiskCacheStrategy
+import com.example.poseexercise.data.plan.Constants
 
 class PlanAdapter internal constructor(context: Context) :
     RecyclerView.Adapter<PlanAdapter.ViewHolder>() {
@@ -50,11 +55,18 @@ class PlanAdapter internal constructor(context: Context) :
     override fun onBindViewHolder(holder: ViewHolder, position: Int) {
         // Bind data to the item views
         val currentPlan = planList[position]
-        holder.workoutImage.setImageResource(
-            getDrawableResourceIdExercise(
-                databaseNameToClassification(currentPlan.exercise)
-            )
-        )
+        val matchingExercise = Constants.getExerciseList().find {
+            it.name.equals(currentPlan.exercise, ignoreCase = true)
+        }
+        val imageSource: Any = matchingExercise?.imageUrl
+            ?: exerciseImages[databaseNameToClassification(currentPlan.exercise)]
+            ?: R.drawable.card_r2_pushup1
+
+        Glide.with(holder.itemView.context)
+            .load(imageSource)
+            .diskCacheStrategy(DiskCacheStrategy.ALL)
+            .into(holder.workoutImage)
+
         holder.workoutName.text = currentPlan.exercise
         holder.repeat.text = "${currentPlan.repeatCount} ${currentPlan.exercise} a day"
         holder.deleteButton.setOnClickListener {
@@ -81,23 +93,15 @@ class PlanAdapter internal constructor(context: Context) :
         notifyDataSetChanged()
     }
 
-    /**
-     * List of yoga images
-     */
     private val exerciseImages = mapOf(
-        SQUATS_CLASS to R.drawable.squat,
-        LUNGES_CLASS to R.drawable.reverse_lunges,
-        SITUP_UP_CLASS to R.drawable.sit_ups,
-        PUSHUPS_CLASS to R.drawable.push_up,
-        CHEST_PRESS_CLASS to R.drawable.chest_press,
-        DEAD_LIFT_CLASS to R.drawable.dead_lift,
-        SHOULDER_PRESS_CLASS to R.drawable.shoulder_press
+        SQUATS_CLASS to R.drawable.card_r2_squat2,
+        LUNGES_CLASS to R.drawable.card_r2_lunges2,
+        SITUP_UP_CLASS to R.drawable.card_r2_crunches1,
+        PUSHUPS_CLASS to R.drawable.card_r2_pushup1,
+        JUMPING_JACKS_CLASS to R.drawable.card_r2_pushup1,
+        GLUTE_BRIDGE_CLASS to R.drawable.card_r2_pushup1,
+        MOUNTAIN_CLIMBERS_CLASS to R.drawable.card_r2_pushup1,
+        HIGH_KNEES_CLASS to R.drawable.card_r2_pushup1
     )
-
-    private fun getDrawableResourceIdExercise(exerciseKey: String): Int {
-        // Get the image resource ID for the given exercise key
-        return exerciseImages[exerciseKey]
-            ?: throw IllegalArgumentException("Invalid yoga pose key: $exerciseKey")
-    }
 
 }

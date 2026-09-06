@@ -4,27 +4,28 @@ import android.app.Application
 import androidx.lifecycle.AndroidViewModel
 import com.example.poseexercise.data.database.AppRepository
 import com.example.poseexercise.data.results.WorkoutResult
+import com.example.poseexercise.network.AuthManager
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 
 /**
- * ViewModel for handling workout results.
+ * ViewModel for handling workout results per user.
  * @param application The application context.
  */
 class ResultViewModel(application: Application) : AndroidViewModel(application) {
-    // Create an instance of the AppRepository, which handles data operations
     private val repository: AppRepository = AppRepository(application)
 
-    // Coroutine function to insert a workout result into the repository
     suspend fun insert(result: WorkoutResult) = withContext(Dispatchers.IO) {
         repository.insertResult(result)
     }
 
-    // Coroutine function to retrieve all workout results from the repository
-    suspend fun getAllResult(): List<WorkoutResult>? =
-        repository.getAllResult()
+    suspend fun getAllResult(userId: String = AuthManager.userId ?: ""): List<WorkoutResult>? =
+        repository.getAllResult(userId)
 
-    // Coroutine function to retrieve 10 recent workout results from the repository
-    suspend fun getRecentWorkout(): List<WorkoutResult>? = repository.getRecentWorkout()
+    suspend fun getRecentWorkout(userId: String = AuthManager.userId ?: ""): List<WorkoutResult>? =
+        repository.getRecentWorkout(userId)
 
+    suspend fun deleteResultForUser(userId: String = AuthManager.userId ?: "") = withContext(Dispatchers.IO) {
+        repository.deleteResultForUser(userId)
+    }
 }

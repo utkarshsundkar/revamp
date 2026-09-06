@@ -10,12 +10,14 @@ class MyUtils {
                 "squats" -> "Squat"
                 "pushups_down" -> "Push up"
                 "lunges" -> "Lunge"
-                "situp_up" -> "Sit up"
-                "chestpress_down" -> "Chest press"
-                "deadlift_down" -> "Dead lift"
-                "shoulderpress_down" -> "Shoulder press"
-                "warrior" -> "Warrior Yoga"
-                "tree_pose" -> "Tree Yoga"
+                "situp_up" -> "Crunches"
+                "jumping_jacks_up" -> "Jumping Jacks"
+                "glute_bridge_up", "deadlift_down" -> "Glute Bridge"
+                "mountain_climbers_up", "shoulderpress_down" -> "Mountain Climbers"
+                "high_knees_up", "warrior" -> "High Knees"
+                "froggers_up", "tree_pose" -> "Froggers"
+                "cat_cow" -> "Cat-Cow"
+                "plank_pose" -> "Plank"
                 // Add more cases as needed
                 else -> variableName // Default to the original name if not matched
             }
@@ -50,18 +52,21 @@ class MyUtils {
         }
 
         fun databaseNameToClassification(variableName: String): String {
-            return when (variableName) {
-                "Push up" -> "pushups_down"
-                "Lunge" -> "lunges"
-                "Squat" -> "squats"
-                "Sit up" -> "situp_up"
-                "Chest press" -> "chestpress_down"
-                "Dead lift" -> "deadlift_down"
-                "Shoulder press" -> "shoulderpress_down"
-                "Warrior Yoga" -> "warrior"
-                "Tree Yoga" -> "tree_pose"
+            if (variableName.isBlank()) return ""
+            return when (variableName.trim()) {
+                "Push up", "pushups_down", "Pushups", "pushups", "push up", "Push Up" -> "pushups_down"
+                "Lunge", "lunges", "Lunges", "lunge" -> "lunges"
+                "Squat", "squats", "Squats", "squat" -> "squats"
+                "Crunches", "crunches", "Crunch", "crunch", "Sit up", "situp_up", "Situps", "situps", "sit up", "Sit Up" -> "situp_up"
+                "Jumping Jacks", "Jumping jacks", "jumping_jacks_up", "jumping jacks" -> "jumping_jacks_up"
+                "Glute Bridge", "Glute bridge", "glute_bridge_up", "glute bridge", "Dead lift", "deadlift_down" -> "glute_bridge_up"
+                "Mountain Climbers", "Mountain climbers", "mountain_climbers_up", "mountain climbers", "Shoulder press", "shoulderpress_down" -> "mountain_climbers_up"
+                "High Knees", "High knees", "high_knees_up", "high knees", "Warrior Yoga", "Warrior yoga", "warrior" -> "high_knees_up"
+                "Froggers", "froggers", "froggers_up", "frogger", "Tree Yoga", "tree_pose" -> "froggers_up"
+                "Cat-Cow", "cat_cow", "Cat-cow", "Cat Cow", "cat cow" -> "cat_cow"
+                "Plank", "plank", "plank_pose", "Plank Hold", "plank hold" -> "plank_pose"
                 // Add more cases as needed
-                else -> variableName // Default to the original name if not matched
+                else -> variableName.trim() // Default to the original name if not matched
             }
         }
     }

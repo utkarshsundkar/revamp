@@ -1,81 +1,110 @@
 <?xml version="1.0" encoding="utf-8"?>
-
 <com.google.android.material.card.MaterialCardView xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:id="@+id/card"
     android:layout_width="match_parent"
-    android:layout_height="@dimen/list_item_height"
-    android:layout_marginHorizontal="@dimen/margin_small"
-    android:layout_marginBottom="@dimen/margin_larger"
-    android:clickable="true">
+    android:layout_height="wrap_content"
+    android:layout_margin="6dp"
+    android:clickable="true"
+    android:focusable="true"
+    app:cardBackgroundColor="#161C28"
+    app:cardCornerRadius="14dp"
+    app:cardElevation="0dp"
+    app:strokeColor="#263044"
+    app:strokeWidth="1.5dp">
 
-    <RelativeLayout
+    <LinearLayout
         android:layout_width="match_parent"
-        android:layout_height="wrap_content">
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="12dp">
 
-        <!-- Media -->
-        <ImageView
-            android:id="@+id/exercise_image"
-            android:layout_width="150dp"
-            android:layout_height="match_parent"
-            android:contentDescription="@string/content_description_media"
-            android:scaleType="centerCrop" />
-
-        <LinearLayout
+        <!-- Header Row (COMMON Badge & LVL Text) -->
+        <RelativeLayout
             android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_below="@+id/chip"
-            android:layout_marginStart="@dimen/margin_large"
-            android:layout_marginBottom="@dimen/margin_small"
-            android:layout_toEndOf="@id/exercise_image"
-            android:orientation="vertical">
+            android:layout_height="wrap_content">
 
-            <!-- Title, secondary and supporting text -->
             <TextView
-                android:id="@+id/exercise_name"
+                android:id="@+id/chip"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:textAppearance="?attr/textAppearanceTitleMedium"
-                android:textSize="20sp"
+                android:layout_alignParentStart="true"
+                android:layout_centerVertical="true"
+                android:background="@drawable/bg_common_pill"
+                android:fontFamily="monospace"
+                android:paddingHorizontal="8dp"
+                android:paddingVertical="3dp"
+                android:text="COMMON"
+                android:textColor="@color/white"
+                android:textSize="9sp"
                 android:textStyle="bold" />
 
-            <LinearLayout
-                android:layout_width="match_parent"
+            <TextView
+                android:id="@+id/exercise_level_txt"
+                android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:orientation="horizontal">
+                android:layout_alignParentEnd="true"
+                android:layout_centerVertical="true"
+                android:fontFamily="monospace"
+                android:text="LVL 5"
+                android:textColor="#7E8C9F"
+                android:textSize="10sp"
+                android:textStyle="bold" />
+        </RelativeLayout>
 
-                <ImageView
-                    android:layout_width="24dp"
-                    android:layout_height="24dp"
-                    android:contentDescription="@string/content_description_media"
-                    android:scaleType="centerCrop"
-                    app:srcCompat="@drawable/fire" />
+        <!-- Center Anime Character / Exercise Pose Image -->
+        <FrameLayout
+            android:layout_width="match_parent"
+            android:layout_height="145dp"
+            android:layout_marginTop="8dp">
 
-                <TextView
-                    android:id="@+id/exercise_calories"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_margin="@dimen/margin_small"
+            <ImageView
+                android:id="@+id/exercise_image"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:adjustViewBounds="true"
+                android:contentDescription="Exercise Character"
+                android:padding="6dp"
+                android:scaleType="fitCenter" />
+        </FrameLayout>
 
-                    android:textAppearance="?attr/textAppearanceBodyMedium"
-                    android:textColor="?android:attr/textColorSecondary" />
+        <!-- Divider Line -->
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="1dp"
+            android:layout_marginVertical="8dp"
+            android:background="#252E42" />
 
-            </LinearLayout>
+        <!-- Exercise Name & Category -->
+        <TextView
+            android:id="@+id/exercise_name"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:ellipsize="end"
+            android:fontFamily="serif"
+            android:maxLines="1"
+            android:text="PUSH-UP"
+            android:textColor="@color/white"
+            android:textSize="13sp"
+            android:textStyle="bold" />
 
-        </LinearLayout>
+        <TextView
+            android:id="@+id/exercise_category"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="2dp"
+            android:fontFamily="monospace"
+            android:text="STRENGTH"
+            android:textColor="#7E8C9F"
+            android:textSize="10sp" />
 
-        <com.google.android.material.chip.Chip
-            android:id="@+id/chip"
-            style="@style/Widget.Material3.Chip.Suggestion"
+        <!-- Hidden Compatibility Text -->
+        <TextView
+            android:id="@+id/exercise_calories"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_alignParentEnd="true"
-            android:layout_marginStart="@dimen/margin_small"
-            android:layout_marginTop="@dimen/margin_small"
-            android:layout_marginEnd="@dimen/margin_small"
-            android:layout_marginBottom="@dimen/margin_small"
-            android:checked="true" />
+            android:visibility="gone" />
 
-    </RelativeLayout>
+    </LinearLayout>
 
 </com.google.android.material.card.MaterialCardView>

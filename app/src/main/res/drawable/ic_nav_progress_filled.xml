@@ -1,0 +1,26 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="26dp"
+    android:height="26dp"
+    android:viewportWidth="26"
+    android:viewportHeight="26">
+  
+  <!-- L-shaped axis in solid black -->
+  <path
+      android:fillColor="#111111"
+      android:pathData="M3.5,3.5h2.5v15h15v2.5H3.5V3.5z"/>
+
+  <!-- 4x4 background grid dots -->
+  <!-- Row 1 -->
+  <path android:fillColor="#111111" android:pathData="M8,6h1.8v1.8H8z M12,6h1.8v1.8H12z M16,6h1.8v1.8H16z M20,6h1.8v1.8H20z"/>
+  <!-- Row 2 -->
+  <path android:fillColor="#111111" android:pathData="M8,9.5h1.8v1.8H8z M12,9.5h1.8v1.8H12z M16,9.5h1.8v1.8H16z M20,9.5h1.8v1.8H20z"/>
+  <!-- Row 3 -->
+  <path android:fillColor="#111111" android:pathData="M8,13h1.8v1.8H8z M12,13h1.8v1.8H12z M16,13h1.8v1.8H16z M20,13h1.8v1.8H20z"/>
+  <!-- Row 4 -->
+  <path android:fillColor="#111111" android:pathData="M8,16.5h1.8v1.8H8z M12,16.5h1.8v1.8H12z M16,16.5h1.8v1.8H16z M20,16.5h1.8v1.8H20z"/>
+
+  <!-- Extra Bold Zigzag Trend Line -->
+  <path
+      android:fillColor="#111111"
+      android:pathData="M7,16.5l-1.6,-1.6l5.4,-5.4l3.5,3.5l4.8,-6.2l1.8,1.4l-6.2,8l-3.5,-3.5L7,16.5z"/>
+</vector>

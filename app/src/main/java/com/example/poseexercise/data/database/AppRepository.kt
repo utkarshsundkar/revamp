@@ -52,9 +52,10 @@ class AppRepository(application: Application) : CoroutineScope {
         planDao?.deletePlan(planId)
     }
 
-    // Get all workout results
-    suspend fun getAllResult(): List<WorkoutResult>? =
-        resultDao?.getAll()
+    // Get all workout results for user
+    suspend fun getAllResult(userId: String = ""): List<WorkoutResult>? {
+        return if (userId.isNotBlank()) resultDao?.getAllForUser(userId) else resultDao?.getAll()
+    }
 
     // Get plans for a specific day
     fun getPlanByDay(day: String): List<Plan>? {
@@ -71,7 +72,16 @@ class AppRepository(application: Application) : CoroutineScope {
         resultDao?.insert(result)
     }
 
-    // Get the most recent workout results
-    suspend fun getRecentWorkout(): List<WorkoutResult>? = resultDao?.getRecentWorkout()
+    // Get the most recent workout results for user
+    suspend fun getRecentWorkout(userId: String = ""): List<WorkoutResult>? {
+        return if (userId.isNotBlank()) resultDao?.getRecentWorkoutForUser(userId) else resultDao?.getRecentWorkout()
+    }
+
+    // Delete workout results for a specific user ID
+    suspend fun deleteResultForUser(userId: String) {
+        if (userId.isNotBlank()) {
+            resultDao?.deleteForUser(userId)
+        }
+    }
 
 }

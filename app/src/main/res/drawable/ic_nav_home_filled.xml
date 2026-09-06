@@ -1,0 +1,10 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+  <!-- Solid filled house with inner door cutout -->
+  <path
+      android:fillColor="#111111"
+      android:pathData="M12,3L2,11h3v10h14V11h3L12,3z M14,19h-4v-5h4V19z"/>
+</vector>
