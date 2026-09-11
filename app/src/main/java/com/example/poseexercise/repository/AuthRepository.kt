@@ -34,16 +34,18 @@ class AuthRepository {
         }
     }
 
-    suspend fun register(username: String, email: String, password: String) {
+    suspend fun register(username: String, email: String, password: String): com.example.poseexercise.network.dto.UserDto? {
         val resp = safeCall { ApiServices.authApi.register(AuthRequest(username, email, password)) }
         persist(resp.data?.user?.id, resp.data?.user?.email, resp.data?.user?.username,
             resp.data?.accessToken, resp.data?.refreshToken)
+        return resp.data?.user
     }
 
-    suspend fun login(email: String, password: String) {
+    suspend fun login(email: String, password: String): com.example.poseexercise.network.dto.UserDto? {
         val resp = safeCall { ApiServices.authApi.login(AuthRequest(password = password, email = email)) }
         persist(resp.data?.user?.id, resp.data?.user?.email, resp.data?.user?.username,
             resp.data?.accessToken, resp.data?.refreshToken)
+        return resp.data?.user
     }
 
     suspend fun requestOtp(email: String): String {
@@ -51,10 +53,11 @@ class AuthRepository {
         return resp.message ?: "OTP sent to your email"
     }
 
-    suspend fun mojoAuth(email: String, name: String?, mojoToken: String?) {
+    suspend fun mojoAuth(email: String, name: String?, mojoToken: String?): com.example.poseexercise.network.dto.UserDto? {
         val resp = safeCall { ApiServices.authApi.mojoAuth(MojoAuthRequest(email = email, name = name, mojoToken = mojoToken)) }
         persist(resp.data?.user?.id, resp.data?.user?.email, resp.data?.user?.username,
             resp.data?.accessToken, resp.data?.refreshToken)
+        return resp.data?.user
     }
 
     suspend fun googleAuth(idToken: String, name: String? = null, email: String? = null): com.example.poseexercise.network.dto.UserDto? {

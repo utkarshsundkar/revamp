@@ -30,8 +30,8 @@ class AuthViewModel(
         _state.value = UiState.Loading
         viewModelScope.launch {
             try {
-                repo.login(email.trim(), password)
-                _state.value = UiState.Success("Logged in")
+                val user = repo.login(email.trim(), password)
+                _state.value = UiState.Success("Logged in", user)
             } catch (e: ApiError) {
                 _state.value = UiState.Error(e.message ?: "Login failed")
             } catch (e: Exception) {
@@ -44,8 +44,8 @@ class AuthViewModel(
         _state.value = UiState.Loading
         viewModelScope.launch {
             try {
-                repo.register(username.trim(), email.trim(), password)
-                _state.value = UiState.Success("Account created")
+                val user = repo.register(username.trim(), email.trim(), password)
+                _state.value = UiState.Success("Account created", user)
             } catch (e: ApiError) {
                 _state.value = UiState.Error(e.message ?: "Registration failed")
             } catch (e: Exception) {
@@ -72,8 +72,8 @@ class AuthViewModel(
         _state.value = UiState.Loading
         viewModelScope.launch {
             try {
-                repo.mojoAuth(email.trim(), name?.trim(), mojoToken)
-                _state.value = UiState.Success("Authenticated")
+                val user = repo.mojoAuth(email.trim(), name?.trim(), mojoToken)
+                _state.value = UiState.Success("Authenticated", user)
             } catch (e: ApiError) {
                 _state.value = UiState.Error(e.message ?: "OTP auth failed")
             } catch (e: Exception) {

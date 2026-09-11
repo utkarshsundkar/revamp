@@ -215,7 +215,7 @@ class ProfileFragment : Fragment(), MemoryManagement {
 
     private fun performLogout() {
         lifecycleScope.launch {
-            AuthRepository().logout()
+            AuthRepository().logout(requireContext())
             val intent = Intent(requireContext(), AuthActivity::class.java)
             intent.flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK
             startActivity(intent)

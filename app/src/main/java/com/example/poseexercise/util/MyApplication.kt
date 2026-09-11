@@ -20,17 +20,5 @@ class MyApplication : Application() {
         instance = this
         AuthManager.init(this)
         com.example.poseexercise.data.plan.Constants.preloadExerciseImages(this)
-        cleanLegacyDatabase()
-    }
-
-    private fun cleanLegacyDatabase() {
-        CoroutineScope(Dispatchers.IO).launch {
-            try {
-                com.example.poseexercise.data.database.AppDatabase.getDatabase(this@MyApplication)
-                    .planDao().deleteAllPlans()
-            } catch (e: Exception) {
-                e.printStackTrace()
-            }
-        }
     }
 }
