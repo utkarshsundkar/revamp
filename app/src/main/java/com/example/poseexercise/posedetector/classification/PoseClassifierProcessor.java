@@ -62,6 +62,8 @@ public class PoseClassifierProcessor {
     private static final String FROGGERS_FILE = "pose/froggers.csv";
     private static final String PLANK_FILE = "pose/plank.csv";
     private static final String CAT_COW_FILE = "pose/cat_cow.csv";
+    private static final String SHOULDER_PRESS_FILE = "pose/shoulderpress.csv";
+    private static final String TREE_YOGA_FILE = "pose/treeyoga.csv";
 
 
     // The class name for all the exercise
@@ -76,8 +78,10 @@ public class PoseClassifierProcessor {
     public static final String FROGGERS_CLASS = "froggers_up";
     public static final String PLANK_CLASS = "plank_pose";
     public static final String CAT_COW_CLASS = "cat_cow";
+    public static final String SHOULDER_PRESS_CLASS = "shoulderpress_down";
+    public static final String TREE_YOGA_CLASS = "tree_pose";
     public static final String[] POSE_CLASSES = {
-            PUSHUPS_CLASS, SQUATS_CLASS, LUNGES_CLASS, SITUP_UP_CLASS, JUMPING_JACKS_CLASS, GLUTE_BRIDGE_CLASS, MOUNTAIN_CLIMBERS_CLASS, HIGH_KNEES_CLASS, FROGGERS_CLASS, PLANK_CLASS, CAT_COW_CLASS
+            PUSHUPS_CLASS, SQUATS_CLASS, LUNGES_CLASS, SITUP_UP_CLASS, JUMPING_JACKS_CLASS, GLUTE_BRIDGE_CLASS, MOUNTAIN_CLIMBERS_CLASS, HIGH_KNEES_CLASS, FROGGERS_CLASS, PLANK_CLASS, CAT_COW_CLASS, SHOULDER_PRESS_CLASS, TREE_YOGA_CLASS
     };
 
     private final boolean isStreamMode;
@@ -182,8 +186,12 @@ public class PoseClassifierProcessor {
                     case "Glute Bridge", "Glute bridge", "glute_bridge_up", "glute bridge", "Dead lift", "deadlift_down" -> {
                         addUniqueFile(files, uniqueFileNames, GLUTE_BRIDGE_FILE);
                     }
-                    case "Mountain Climbers", "Mountain climbers", "mountain_climbers_up", "mountain climbers", "Shoulder press", "shoulderpress_down" -> {
+                    case "Mountain Climbers", "Mountain climbers", "mountain_climbers_up", "mountain climbers" -> {
                         addUniqueFile(files, uniqueFileNames, MOUNTAIN_CLIMBERS_FILE);
+                    }
+                    case "Shoulder Press", "Shoulder press", "shoulder press", "shoulderpress_down", "shoulderpress", "ShoulderPress" -> {
+                        addUniqueFile(files, uniqueFileNames, SHOULDER_PRESS_FILE);
+                        addUniqueFile(files, uniqueFileNames, NEUTRAL_STANDING_FILE);
                     }
                     case "High Knees", "High knees", "high_knees_up", "high knees", "Warrior Yoga", "Warrior yoga", "warrior" -> {
                         addUniqueFile(files, uniqueFileNames, HIGH_KNEES_FILE);
@@ -191,6 +199,10 @@ public class PoseClassifierProcessor {
                     }
                     case "Froggers", "froggers", "froggers_up", "frogger", "Froggers " -> {
                         addUniqueFile(files, uniqueFileNames, FROGGERS_FILE);
+                        addUniqueFile(files, uniqueFileNames, NEUTRAL_STANDING_FILE);
+                    }
+                    case "Tree Yoga", "Tree yoga", "tree yoga", "tree_pose", "TreeYoga", "tree yoga pose" -> {
+                        addUniqueFile(files, uniqueFileNames, TREE_YOGA_FILE);
                         addUniqueFile(files, uniqueFileNames, NEUTRAL_STANDING_FILE);
                     }
                     case "Plank", "plank", "plank_pose", "Plank Hold", "plank hold" -> {
@@ -233,6 +245,14 @@ public class PoseClassifierProcessor {
                         }
                         else if (CAT_COW_CLASS.equals(classId)) {
                             addUniqueFile(files, uniqueFileNames, CAT_COW_FILE);
+                            addUniqueFile(files, uniqueFileNames, NEUTRAL_STANDING_FILE);
+                        }
+                        else if (SHOULDER_PRESS_CLASS.equals(classId)) {
+                            addUniqueFile(files, uniqueFileNames, SHOULDER_PRESS_FILE);
+                            addUniqueFile(files, uniqueFileNames, NEUTRAL_STANDING_FILE);
+                        }
+                        else if (TREE_YOGA_CLASS.equals(classId)) {
+                            addUniqueFile(files, uniqueFileNames, TREE_YOGA_FILE);
                             addUniqueFile(files, uniqueFileNames, NEUTRAL_STANDING_FILE);
                         }
                     }
@@ -293,6 +313,8 @@ public class PoseClassifierProcessor {
                     else if (FROGGERS_FILE.equals(item)) targetClasses.add(FROGGERS_CLASS);
                     else if (PLANK_FILE.equals(item)) targetClasses.add(PLANK_CLASS);
                     else if (CAT_COW_FILE.equals(item)) targetClasses.add(CAT_COW_CLASS);
+                    else if (SHOULDER_PRESS_FILE.equals(item)) targetClasses.add(SHOULDER_PRESS_CLASS);
+                    else if (TREE_YOGA_FILE.equals(item)) targetClasses.add(TREE_YOGA_CLASS);
                     else {
                         String classId = com.example.poseexercise.util.MyUtils.Companion.databaseNameToClassification(item);
                         if (java.util.Arrays.asList(POSE_CLASSES).contains(classId)) {
@@ -369,7 +391,7 @@ public class PoseClassifierProcessor {
             }
 
             for (RepetitionCounter repCounter : repCounters) {
-                if (PLANK_CLASS.equals(repCounter.getClassName()) || CAT_COW_CLASS.equals(repCounter.getClassName())) {
+                if (PLANK_CLASS.equals(repCounter.getClassName()) || CAT_COW_CLASS.equals(repCounter.getClassName()) || TREE_YOGA_CLASS.equals(repCounter.getClassName())) {
                     // Isometric duration holds track time elapsed instead of repetitions
                     continue;
                 }

@@ -117,6 +117,11 @@ class HomeFragment : Fragment(), PlanAdapter.ItemListener, MemoryManagement {
 
         btnStartWorkout.setOnClickListener { navigateToWorkout(null) }
         btnPlayTraining.setOnClickListener { navigateToWorkout(null) }
+        view.findViewById<View>(R.id.btn_test_receipt).setOnClickListener {
+            com.example.poseexercise.views.dialog.WorkoutReceiptDialog
+                .newInstance()
+                .show(parentFragmentManager, "workout_receipt")
+        }
 
         // Target Buttons Click Listeners
         btnTargetChest.setOnClickListener { navigateToWorkout("Push up") }

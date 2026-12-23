@@ -105,6 +105,20 @@ object Constants {
                 calorie = 4.0,
                 level = "Beginner",
                 imageUrl = "${cardsBase}Plank.png"
+            ),
+            Exercise(
+                id = 12,
+                name = "Shoulder Press",
+                image = R.drawable.card_shoulder_press,
+                calorie = 5.5,
+                level = "Intermediate"
+            ),
+            Exercise(
+                id = 13,
+                name = "Tree Yoga",
+                image = R.drawable.card_tree_yoga,
+                calorie = 2.5,
+                level = "Beginner"
             )
         )
     }

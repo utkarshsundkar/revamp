@@ -32,6 +32,8 @@ object METUtils {
             name.contains("frog") -> 8.0
             name.contains("plank") -> 3.8
             name.contains("cat") || name.contains("cow") -> 2.8
+            name.contains("shoulder") -> 6.0
+            name.contains("tree") -> 2.5
             else -> 5.0
         }
     }

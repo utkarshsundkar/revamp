@@ -19,3 +19,6 @@ gradle-8.0-bin.zip
 final/
 node_modules/
 .env
+# PWA build output
+pwa/dist/
+*.tsbuildinfo

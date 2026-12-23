@@ -36,7 +36,7 @@
                 android:layout_alignParentRight="true"
                 android:fontFamily="@font/courier_prime"
                 android:letterSpacing="0.08"
-                android:text="[60 FPS] -"
+                android:text="[60 FPS] +"
                 android:textColor="#787266"
                 android:textSize="12sp"
                 android:textStyle="bold" />
@@ -79,7 +79,8 @@
         <RelativeLayout
             android:layout_width="match_parent"
             android:layout_height="6dp"
-            android:layout_marginBottom="24dp">
+            android:layout_marginBottom="24dp"
+            android:visibility="gone">
 
             <View
                 android:layout_width="match_parent"
@@ -106,8 +107,8 @@
 
             <ImageView
                 android:id="@+id/splashPushupCharacter"
-                android:layout_width="170dp"
-                android:layout_height="110dp"
+                android:layout_width="200dp"
+                android:layout_height="130dp"
                 android:layout_gravity="center"
                 android:adjustViewBounds="true"
                 android:contentDescription="Arthlete Pushup Character"

@@ -50,7 +50,7 @@
                     android:background="@drawable/brutalist_orange_button"
                     android:fontFamily="monospace"
                     android:gravity="center"
-                    android:text="12"
+                    android:text="11"
                     android:textColor="@color/white"
                     android:textSize="9sp"
                     android:textStyle="bold" />
@@ -93,7 +93,8 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_gravity="center"
-            android:layout_marginTop="10dp">
+            android:layout_marginTop="10dp"
+            android:visibility="gone">
 
             <com.google.android.material.chip.Chip
                 android:id="@+id/chip_1"

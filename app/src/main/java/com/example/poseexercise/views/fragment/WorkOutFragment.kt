@@ -57,6 +57,8 @@ import com.example.poseexercise.posedetector.classification.PoseClassifierProces
 import com.example.poseexercise.posedetector.classification.PoseClassifierProcessor.FROGGERS_CLASS
 import com.example.poseexercise.posedetector.classification.PoseClassifierProcessor.PLANK_CLASS
 import com.example.poseexercise.posedetector.classification.PoseClassifierProcessor.CAT_COW_CLASS
+import com.example.poseexercise.posedetector.classification.PoseClassifierProcessor.SHOULDER_PRESS_CLASS
+import com.example.poseexercise.posedetector.classification.PoseClassifierProcessor.TREE_YOGA_CLASS
 import com.example.poseexercise.network.AuthManager
 import com.example.poseexercise.util.MemoryManagement
 import com.example.poseexercise.util.MyApplication
@@ -114,9 +116,10 @@ class WorkOutFragment : Fragment(), MemoryManagement {
             GLUTE_BRIDGE_CLASS,
             MOUNTAIN_CLIMBERS_CLASS,
             HIGH_KNEES_CLASS,
-            FROGGERS_CLASS
+            FROGGERS_CLASS,
+            SHOULDER_PRESS_CLASS
         )
-    private val onlyPose: List<String> = listOf(PLANK_CLASS, CAT_COW_CLASS)
+    private val onlyPose: List<String> = listOf(PLANK_CLASS, CAT_COW_CLASS, TREE_YOGA_CLASS)
     private var notCompletedExercise: List<Plan>? = null
 
     // late init properties---

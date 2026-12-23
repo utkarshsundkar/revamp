@@ -78,7 +78,7 @@
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:fontFamily="serif"
-                            android:text="Thursday Training"
+                            android:text="Thursday Workout"
                             android:textColor="@color/brutalist_black"
                             android:textSize="22sp"
                             android:textStyle="bold" />
@@ -89,7 +89,7 @@
                             android:layout_height="wrap_content"
                             android:layout_marginTop="2dp"
                             android:fontFamily="monospace"
-                            android:text="17 Moves • Beginner"
+                            android:text="Core Strength + Metabolic Circuit + Mobility • 3 Blocks"
                             android:textColor="@color/brutalist_muted"
                             android:textSize="13sp" />
                     </LinearLayout>
@@ -355,6 +355,21 @@
             </LinearLayout>
         </LinearLayout>
 
+        <!-- Test Receipt Button -->
+        <TextView
+            android:id="@+id/btn_test_receipt"
+            android:layout_width="match_parent"
+            android:layout_height="46dp"
+            android:layout_marginTop="16dp"
+            android:background="@drawable/brutalist_black_button"
+            android:fontFamily="monospace"
+            android:gravity="center"
+            android:letterSpacing="0.1"
+            android:text="TEST RECEIPT"
+            android:textColor="@color/white"
+            android:textSize="13sp"
+            android:textStyle="bold" />
+
 
         <!-- Functional Plans & History Integration (Preserves internal DB bindings) -->
         <LinearLayout
@@ -363,7 +378,7 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="24dp"
             android:orientation="vertical"
-            android:visibility="visible">
+            android:visibility="gone">
 
             <TextView
                 android:id="@+id/exercise_left"

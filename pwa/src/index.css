@@ -1,0 +1,254 @@
+@font-face {
+  font-family: 'Courier Prime';
+  src: url('/fonts/courier_prime_regular.ttf') format('truetype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Courier Prime';
+  src: url('/fonts/courier_prime_bold.ttf') format('truetype');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  --bg: #EAE4D9;
+  --bg-alt: #F4EFE6;
+  --bg-selected: #E8E2D5;
+  --card: #FFFFFF;
+  --orange: #F25226;
+  --black: #111111;
+  --muted: #666666;
+  --green: #00B312;
+  --light-green: #95FD2E;
+  --yellow: #F9FD2E;
+  --red: #FF0909;
+  --blue: #5362F6;
+  --border: 2px solid #111111;
+  --shadow: 4px 4px 0px #111111;
+  --shadow-sm: 2.5px 2.5px 0px #111111;
+}
+
+* {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  background-color: var(--bg);
+  color: var(--black);
+  font-family: 'Courier Prime', ui-monospace, SFMono-Regular, Menlo, monospace;
+  -webkit-font-smoothing: antialiased;
+  overscroll-behavior-y: contain;
+  touch-action: manipulation;
+}
+
+#root {
+  width: 100%;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  background-color: var(--bg);
+}
+
+button,
+input,
+select,
+textarea {
+  font-family: inherit;
+}
+
+.app-shell {
+  width: 100%;
+  max-width: 480px;
+  margin: 0 auto;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  background-color: var(--bg);
+  position: relative;
+}
+
+.page-scroll {
+  flex: 1;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  padding: calc(18px + env(safe-area-inset-top)) 18px calc(90px + env(safe-area-inset-bottom));
+}
+
+.brutalist-card {
+  background: var(--card);
+  border: var(--border);
+  box-shadow: var(--shadow);
+  position: relative;
+}
+
+.brutalist-card-accent {
+  height: 5px;
+  width: 100%;
+  background: var(--orange);
+  border-bottom: 2px solid var(--black);
+}
+
+.brutalist-box {
+  background: var(--bg-alt);
+  border: 2px solid var(--black);
+}
+
+.brutalist-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border: 2px solid var(--black);
+  box-shadow: var(--shadow-sm);
+  padding: 12px 16px;
+  font-weight: 700;
+  font-size: 14px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: transform 0.08s ease, box-shadow 0.08s ease;
+  user-select: none;
+}
+
+.brutalist-btn:active {
+  transform: translate(2px, 2px);
+  box-shadow: 0px 0px 0px var(--black);
+}
+
+.brutalist-btn-orange {
+  background: var(--orange);
+  color: #ffffff;
+}
+
+.brutalist-btn-black {
+  background: var(--black);
+  color: #ffffff;
+}
+
+.brutalist-btn-white {
+  background: #ffffff;
+  color: var(--black);
+}
+
+.brutalist-btn-red {
+  background: #d92d20;
+  color: #ffffff;
+}
+
+.brutalist-input {
+  width: 100%;
+  background: #ffffff;
+  border: 2px solid var(--black);
+  padding: 11px 12px;
+  font-size: 15px;
+  color: var(--black);
+  outline: none;
+  border-radius: 0;
+  appearance: none;
+}
+
+.brutalist-input:focus {
+  box-shadow: var(--shadow-sm);
+}
+
+.brutalist-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 2px solid var(--black);
+  padding: 4px 10px;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  background: var(--bg-alt);
+}
+
+.brutalist-pill-orange {
+  background: var(--orange);
+  color: #ffffff;
+}
+
+.brutalist-pill-green {
+  background: #d1fae5;
+  color: #065f46;
+}
+
+/* Bottom 4-Cell Brutalist Navbar */
+.brutalist-navbar {
+  position: fixed;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 100%;
+  max-width: 480px;
+  background: var(--bg);
+  border-top: 2.5px solid var(--black);
+  z-index: 40;
+  padding-bottom: env(safe-area-inset-bottom);
+}
+
+.brutalist-navbar-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  height: 62px;
+}
+
+.brutalist-nav-item {
+  border: none;
+  border-right: 2px solid var(--black);
+  background: var(--bg);
+  color: #555555;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  font-size: 11px;
+  cursor: pointer;
+  padding: 6px 4px;
+}
+
+.brutalist-nav-item:last-child {
+  border-right: none;
+}
+
+.brutalist-nav-item.active {
+  background: var(--bg-selected);
+  color: var(--black);
+  font-weight: 700;
+}
+
+/* Workout full-screen camera view */
+.workout-screen {
+  position: fixed;
+  inset: 0;
+  max-width: 480px;
+  margin: 0 auto;
+  background: #0b0b0b;
+  z-index: 50;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+@media (min-width: 481px) {
+  body {
+    background: #dcd5c8;
+  }
+  .app-shell {
+    border-left: 2px solid var(--black);
+    border-right: 2px solid var(--black);
+  }
+}
+

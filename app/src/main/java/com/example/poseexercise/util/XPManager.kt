@@ -30,6 +30,8 @@ object XPManager {
             norm.contains("frog") -> "froggers"
             norm.contains("cat") || norm.contains("cow") -> "catcow"
             norm.contains("plank") -> "plank"
+            norm.contains("shoulder") -> "shoulderpress"
+            norm.contains("tree") -> "treeyoga"
             else -> norm
         }
     }
@@ -45,7 +47,9 @@ object XPManager {
         "highknees" to ExerciseXpInfo(24),
         "mountainclimbers" to ExerciseXpInfo(24),
         "froggers" to ExerciseXpInfo(26),
-        "glutebridge" to ExerciseXpInfo(14)
+        "glutebridge" to ExerciseXpInfo(14),
+        "shoulderpress" to ExerciseXpInfo(18),
+        "treeyoga" to ExerciseXpInfo(3, isDuration = true)
     )
 
     fun getXpPerRep(exerciseName: String): Int {

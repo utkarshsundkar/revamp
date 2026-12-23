@@ -65,7 +65,7 @@ class SplashActivity : AppCompatActivity() {
                 // Dynamic Status Text Progression
                 when {
                     progress < 25 -> statusText.text = "INITIALIZING MOTION ENGINE..."
-                    progress < 55 -> statusText.text = "CALIBRATING POSE ENGINE..."
+                    progress < 55 -> statusText.text = "CALIBRATING POSE SENSORS..."
                     progress < 85 -> statusText.text = "LOADING EXERCISE DECKS..."
                     else -> statusText.text = "SYSTEM READY"
                 }

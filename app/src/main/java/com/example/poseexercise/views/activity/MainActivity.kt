@@ -2,20 +2,15 @@ package com.example.poseexercise.views.activity
 
 import android.content.Context
 import android.content.Intent
-import android.graphics.Color
-import android.graphics.Typeface
 import android.media.AudioManager
 import android.os.Bundle
-import android.view.View
-import android.widget.ImageView
-import android.widget.LinearLayout
-import android.widget.TextView
 import androidx.appcompat.app.AppCompatActivity
 import androidx.navigation.NavController
 import androidx.navigation.fragment.NavHostFragment
 import com.example.poseexercise.R
 import com.example.poseexercise.databinding.ActivityMainBinding
 import com.example.poseexercise.util.PrefManager
+import np.com.susanthapa.curved_bottom_navigation.CbnMenuItem
 
 /**
  * Main Activity and entry point for the app.
@@ -40,93 +35,41 @@ class MainActivity : AppCompatActivity() {
 
         increaseNotificationVolume()
 
-        // Initialize NavController
+        // Get the navigation host fragment from this Activity
         val navHostFragment = supportFragmentManager
             .findFragmentById(R.id.nav_host_fragment) as NavHostFragment
+        // Instantiate the navController using the NavHostFragment
         navController = navHostFragment.navController
 
-        // Set Up Brutalist Tab Click Listeners
-        binding.tabHome.setOnClickListener {
-            if (navController.currentDestination?.id != R.id.homeFragment) {
-                navController.navigate(R.id.homeFragment)
-            }
-        }
-
-        binding.tabCards.setOnClickListener {
-            if (navController.currentDestination?.id != R.id.planStepOneFragment) {
-                navController.navigate(R.id.planStepOneFragment)
-            }
-        }
-
-        binding.tabProgress.setOnClickListener {
-            if (navController.currentDestination?.id != R.id.progressFragment) {
-                navController.navigate(R.id.progressFragment)
-            }
-        }
-
-        binding.tabProfile.setOnClickListener {
-            if (navController.currentDestination?.id != R.id.profileFragment) {
-                navController.navigate(R.id.profileFragment)
-            }
-        }
-
-        // Listen for destination changes and update active tab highlight state
-        navController.addOnDestinationChangedListener { _, destination, _ ->
-            updateTabHighlightState(destination.id)
-        }
+        val menuItems = arrayOf(
+            CbnMenuItem(
+                R.drawable.home,
+                R.drawable.avd_home,
+                R.id.homeFragment
+            ),
+            CbnMenuItem(
+                R.drawable.progress,
+                R.drawable.avd_progress,
+                R.id.progressFragment
+            ),
+            CbnMenuItem(
+                R.drawable.cards,
+                R.drawable.avd_cards,
+                R.id.planStepOneFragment
+            ),
+            CbnMenuItem(
+                R.drawable.profile,
+                R.drawable.avd_profile,
+                R.id.profileFragment
+            )
+        )
+        binding.navView.setMenuItems(menuItems, 0)
+        binding.navView.setupWithNavController(navController)
     }
 
     /**
-     * Updates the custom brutalist navbar highlight states & icons matching user design.
+     * Enables back button support. Simply navigates one element up on the stack.
      */
-    private fun updateTabHighlightState(destinationId: Int) {
-        val selectedBgColor = Color.parseColor("#E8E2D5")
-        val unselectedBgColor = Color.parseColor("#EAE4D9")
-        val selectedTextColor = Color.parseColor("#111111")
-        val unselectedTextColor = Color.parseColor("#555555")
-
-        // 1. Reset all tabs to unselected
-        setTabState(binding.tabHome, binding.ivTabHome, binding.tvTabHome, false, R.drawable.ic_nav_home_outline, unselectedBgColor, unselectedTextColor)
-        setTabState(binding.tabCards, binding.ivTabCards, binding.tvTabCards, false, R.drawable.ic_nav_cards_outline, unselectedBgColor, unselectedTextColor)
-        setTabState(binding.tabProgress, binding.ivTabProgress, binding.tvTabProgress, false, R.drawable.ic_nav_progress_outline, unselectedBgColor, unselectedTextColor)
-        setTabState(binding.tabProfile, binding.ivTabProfile, binding.tvTabProfile, false, R.drawable.ic_nav_profile_outline, unselectedBgColor, unselectedTextColor)
-
-        // 2. Highlight selected tab based on destination
-        when (destinationId) {
-            R.id.homeFragment -> {
-                setTabState(binding.tabHome, binding.ivTabHome, binding.tvTabHome, true, R.drawable.ic_nav_home_filled, selectedBgColor, selectedTextColor)
-            }
-            R.id.planStepOneFragment, R.id.planStepTwoFragment, R.id.cardDetailFragment -> {
-                setTabState(binding.tabCards, binding.ivTabCards, binding.tvTabCards, true, R.drawable.ic_nav_cards_filled, selectedBgColor, selectedTextColor)
-            }
-            R.id.progressFragment -> {
-                setTabState(binding.tabProgress, binding.ivTabProgress, binding.tvTabProgress, true, R.drawable.ic_nav_progress_filled, selectedBgColor, selectedTextColor)
-            }
-            R.id.profileFragment -> {
-                setTabState(binding.tabProfile, binding.ivTabProfile, binding.tvTabProfile, true, R.drawable.ic_nav_profile_filled, selectedBgColor, selectedTextColor)
-            }
-        }
-    }
-
-    private fun setTabState(
-        container: LinearLayout,
-        imageView: ImageView,
-        textView: TextView,
-        isSelected: Boolean,
-        iconRes: Int,
-        bgColor: Int,
-        textColor: Int
-    ) {
-        container.setBackgroundColor(bgColor)
-        imageView.setImageResource(iconRes)
-        textView.setTextColor(textColor)
-        if (isSelected) {
-            textView.setTypeface(null, Typeface.BOLD)
-        } else {
-            textView.setTypeface(null, Typeface.NORMAL)
-        }
-    }
-
     override fun onSupportNavigateUp(): Boolean {
         return navController.navigateUp() || super.onSupportNavigateUp()
     }

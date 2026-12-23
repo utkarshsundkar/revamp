@@ -56,7 +56,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="16dp"
-            android:background="@drawable/brutalist_card_bg"
+            android:background="@drawable/brutalist_card_bg_thin"
             android:orientation="vertical"
             android:padding="2dp">
 
@@ -71,7 +71,7 @@
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
-                    android:background="@drawable/brutalist_box_bg"
+                    android:background="@drawable/brutalist_box_bg_thin"
                     android:gravity="center"
                     android:orientation="vertical"
                     android:paddingVertical="14dp">
@@ -115,7 +115,7 @@
                 </LinearLayout>
 
                 <View
-                    android:layout_width="2dp"
+                    android:layout_width="1dp"
                     android:layout_height="match_parent"
                     android:background="@color/brutalist_black" />
 
@@ -124,7 +124,7 @@
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
-                    android:background="@drawable/brutalist_box_bg"
+                    android:background="@drawable/brutalist_box_bg_thin"
                     android:gravity="center"
                     android:orientation="vertical"
                     android:paddingVertical="14dp">
@@ -154,7 +154,7 @@
             <!-- Horizontal Divider Line -->
             <View
                 android:layout_width="match_parent"
-                android:layout_height="2dp"
+                android:layout_height="1dp"
                 android:background="@color/brutalist_black" />
 
             <!-- Bottom Row: Workouts & Current Streak -->
@@ -168,7 +168,7 @@
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
-                    android:background="@drawable/brutalist_box_bg"
+                    android:background="@drawable/brutalist_box_bg_thin"
                     android:gravity="center"
                     android:orientation="vertical"
                     android:paddingVertical="14dp">
@@ -212,7 +212,7 @@
                 </LinearLayout>
 
                 <View
-                    android:layout_width="2dp"
+                    android:layout_width="1dp"
                     android:layout_height="match_parent"
                     android:background="@color/brutalist_black" />
 
@@ -221,7 +221,7 @@
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
-                    android:background="@drawable/brutalist_box_bg"
+                    android:background="@drawable/brutalist_box_bg_thin"
                     android:gravity="center"
                     android:orientation="vertical"
                     android:paddingVertical="14dp">

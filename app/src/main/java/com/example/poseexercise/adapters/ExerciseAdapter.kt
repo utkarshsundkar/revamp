@@ -81,7 +81,9 @@ class ExerciseAdapter internal constructor(
         }
         holder.categoryTxt?.text = categoryStr
 
-        val imageSource: Any = currentExercise.imageUrl ?: R.drawable.card_r2_pushup1
+        val imageSource: Any = currentExercise.imageUrl
+            ?: currentExercise.image
+            ?: R.drawable.card_r2_pushup1
 
         Glide.with(holder.itemView.context)
             .load(imageSource)

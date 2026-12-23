@@ -1,0 +1,289 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#B3000000"
+    android:padding="20dp">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center"
+        android:orientation="vertical">
+
+        <!-- Printer Slot Header -->
+        <LinearLayout
+            android:id="@+id/printer_slot"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="#1E1E1E"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:paddingHorizontal="16dp"
+            android:paddingVertical="12dp">
+
+            <View
+                android:id="@+id/printer_led"
+                android:layout_width="10dp"
+                android:layout_height="10dp"
+                android:background="#FF5A1F" />
+
+            <TextView
+                android:id="@+id/tv_printer_status"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="10dp"
+                android:layout_weight="1"
+                android:fontFamily="monospace"
+                android:letterSpacing="0.08"
+                android:text="PRINTING RECEIPT..."
+                android:textColor="#FAF7F0"
+                android:textSize="11sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:fontFamily="monospace"
+                android:text="POS-01"
+                android:textColor="#8A8478"
+                android:textSize="10sp" />
+        </LinearLayout>
+
+        <!-- Printer Paper Exit Slot Line -->
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="4dp"
+            android:background="#0D0D0D" />
+
+        <!-- Clipped Container so Receipt Emerges from Slot -->
+        <FrameLayout
+            android:id="@+id/receipt_clip_container"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:clipChildren="true"
+            android:clipToPadding="true"
+            android:paddingHorizontal="10dp">
+
+            <!-- Thermal Receipt Paper -->
+            <LinearLayout
+                android:id="@+id/receipt_paper"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:background="#FAF7F0"
+                    android:orientation="vertical"
+                    android:paddingHorizontal="18dp"
+                    android:paddingVertical="14dp">
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:fontFamily="serif"
+                    android:gravity="center"
+                    android:letterSpacing="0.1"
+                    android:text="ARTHLETE"
+                    android:textColor="#1E1E1E"
+                    android:textSize="20sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="2dp"
+                    android:fontFamily="monospace"
+                    android:gravity="center"
+                    android:text="WORKOUT COMPLETION RECEIPT"
+                    android:textColor="#6E6A61"
+                    android:textSize="10sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:id="@+id/tv_receipt_meta"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="6dp"
+                    android:fontFamily="monospace"
+                    android:gravity="center"
+                    android:text="DEC 17, 2026 • 11:35 PM • #ART-042"
+                    android:textColor="#6E6A61"
+                    android:textSize="10sp" />
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginVertical="10dp"
+                    android:ellipsize="none"
+                    android:fontFamily="monospace"
+                    android:maxLines="1"
+                    android:text="------------------------------------------------"
+                    android:textColor="#B8B2A6"
+                    android:textSize="11sp" />
+
+                <TextView
+                    android:id="@+id/tv_receipt_workout_title"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:fontFamily="monospace"
+                    android:text="THURSDAY WORKOUT"
+                    android:textColor="#1E1E1E"
+                    android:textSize="13sp"
+                    android:textStyle="bold" />
+
+                <!-- Itemized Exercises Container -->
+                <LinearLayout
+                    android:id="@+id/receipt_items_container"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:orientation="vertical" />
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginVertical="10dp"
+                    android:ellipsize="none"
+                    android:fontFamily="monospace"
+                    android:maxLines="1"
+                    android:text="------------------------------------------------"
+                    android:textColor="#B8B2A6"
+                    android:textSize="11sp" />
+
+                <!-- Totals -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal">
+
+                    <TextView
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:fontFamily="monospace"
+                        android:text="DURATION"
+                        android:textColor="#6E6A61"
+                        android:textSize="11sp" />
+
+                    <TextView
+                        android:id="@+id/tv_receipt_duration"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:fontFamily="monospace"
+                        android:text="40 MIN"
+                        android:textColor="#1E1E1E"
+                        android:textSize="11sp"
+                        android:textStyle="bold" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="4dp"
+                    android:orientation="horizontal">
+
+                    <TextView
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:fontFamily="monospace"
+                        android:text="TOTAL REPS"
+                        android:textColor="#6E6A61"
+                        android:textSize="11sp" />
+
+                    <TextView
+                        android:id="@+id/tv_receipt_total_reps"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:fontFamily="monospace"
+                        android:text="110 REPS"
+                        android:textColor="#1E1E1E"
+                        android:textSize="11sp"
+                        android:textStyle="bold" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="6dp"
+                    android:orientation="horizontal">
+
+                    <TextView
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:fontFamily="monospace"
+                        android:text="CALORIES BURNED"
+                        android:textColor="#1E1E1E"
+                        android:textSize="13sp"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:id="@+id/tv_receipt_calories"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:fontFamily="monospace"
+                        android:text="290 KCAL"
+                        android:textColor="#FF5A1F"
+                        android:textSize="14sp"
+                        android:textStyle="bold" />
+                </LinearLayout>
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginVertical="10dp"
+                    android:ellipsize="none"
+                    android:fontFamily="monospace"
+                    android:maxLines="1"
+                    android:text="================================================"
+                    android:textColor="#1E1E1E"
+                    android:textSize="11sp" />
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:fontFamily="monospace"
+                    android:gravity="center"
+                    android:letterSpacing="0.15"
+                    android:text="||| || ||| | |||| ||| || |||"
+                    android:textColor="#1E1E1E"
+                    android:textSize="14sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="4dp"
+                    android:fontFamily="monospace"
+                    android:gravity="center"
+                    android:text="THANK YOU FOR TRAINING!"
+                    android:textColor="#6E6A61"
+                    android:textSize="10sp" />
+
+                <TextView
+                    android:id="@+id/btn_receipt_done"
+                    android:layout_width="match_parent"
+                    android:layout_height="44dp"
+                    android:layout_marginTop="14dp"
+                    android:background="@drawable/brutalist_black_button"
+                    android:fontFamily="monospace"
+                    android:gravity="center"
+                    android:letterSpacing="0.1"
+                    android:text="TEAR &amp; CLOSE"
+                    android:textColor="@color/white"
+                    android:textSize="12sp"
+                    android:textStyle="bold" />
+                </LinearLayout>
+
+                <com.example.poseexercise.views.dialog.ReceiptZigzagEdgeView
+                    android:id="@+id/receipt_bottom_edge"
+                    android:layout_width="match_parent"
+                    android:layout_height="10dp" />
+            </LinearLayout>
+        </FrameLayout>
+    </LinearLayout>
+</FrameLayout>

@@ -18,7 +18,9 @@ import com.example.poseexercise.posedetector.classification.PoseClassifierProces
 import com.example.poseexercise.posedetector.classification.PoseClassifierProcessor.MOUNTAIN_CLIMBERS_CLASS
 import com.example.poseexercise.posedetector.classification.PoseClassifierProcessor.PUSHUPS_CLASS
 import com.example.poseexercise.posedetector.classification.PoseClassifierProcessor.SITUP_UP_CLASS
+import com.example.poseexercise.posedetector.classification.PoseClassifierProcessor.SHOULDER_PRESS_CLASS
 import com.example.poseexercise.posedetector.classification.PoseClassifierProcessor.SQUATS_CLASS
+import com.example.poseexercise.posedetector.classification.PoseClassifierProcessor.TREE_YOGA_CLASS
 import com.example.poseexercise.util.MyUtils.Companion.databaseNameToClassification
 import java.util.Collections
 
@@ -101,7 +103,9 @@ class PlanAdapter internal constructor(context: Context) :
         JUMPING_JACKS_CLASS to R.drawable.card_r2_pushup1,
         GLUTE_BRIDGE_CLASS to R.drawable.card_r2_pushup1,
         MOUNTAIN_CLIMBERS_CLASS to R.drawable.card_r2_pushup1,
-        HIGH_KNEES_CLASS to R.drawable.card_r2_pushup1
+        HIGH_KNEES_CLASS to R.drawable.card_r2_pushup1,
+        SHOULDER_PRESS_CLASS to R.drawable.card_shoulder_press,
+        TREE_YOGA_CLASS to R.drawable.card_tree_yoga
     )
 
 }
